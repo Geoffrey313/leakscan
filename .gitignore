@@ -1,0 +1,26 @@
+# Fresh script outputs (reference artifacts are tracked in artifacts/)
+results/
+output/
+papers/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment / secrets
+.env
+.env.*
+
+# Editor and OS noise
+.vscode/
+.idea/
+.DS_Store
+
+# LaTeX build junk
+*.aux
+*.log
+*.out
+*.synctex.gz

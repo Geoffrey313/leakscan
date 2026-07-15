@@ -1,0 +1,4 @@
+test,min_q,n_significant,expectation,pass,stat_at_plant
+A_real_data,0.01996007984031936,1,reference,,
+B_perfect_leakage,0.001996007984031936,2,detect at -30,True,0.9556014777209735
+C_shuffled_labels,0.46107784431137727,0,null (no false positive),True,

@@ -1,0 +1,590 @@
+inflation:
+  cpi:
+    events:
+      Core CPI (MoM): core cpi (mom)
+      CPI (MoM): cpi (mom)
+      CPI (YoY): cpi (yoy)
+      Core CPI (MoM) (Dec): core cpi (mom)
+      CPI (YoY) (Dec): cpi (yoy)
+      CPI (MoM) (Dec): cpi (mom)
+      Core CPI (MoM) (Jan): core cpi (mom)
+      CPI (MoM) (Jan): cpi (mom)
+      CPI (YoY) (Jan): cpi (yoy)
+      Core CPI (MoM) (Feb): core cpi (mom)
+      CPI (MoM) (Feb): cpi (mom)
+      CPI (YoY) (Feb): cpi (yoy)
+      Core CPI (MoM) (Mar): core cpi (mom)
+      CPI (YoY) (Mar): cpi (yoy)
+      CPI (MoM) (Mar): cpi (mom)
+      Core CPI (MoM) (Apr): core cpi (mom)
+      CPI (YoY) (Apr): cpi (yoy)
+      CPI (MoM) (Apr): cpi (mom)
+      Core CPI (MoM) (May): core cpi (mom)
+      CPI (YoY) (May): cpi (yoy)
+      CPI (MoM) (May): cpi (mom)
+      Core CPI (MoM) (Jun): core cpi (mom)
+      CPI (MoM) (Jun): cpi (mom)
+      CPI (YoY) (Jun): cpi (yoy)
+      Core CPI (MoM) (Jul): core cpi (mom)
+      CPI (MoM) (Jul): cpi (mom)
+      CPI (YoY) (Jul): cpi (yoy)
+      Core CPI (MoM) (Aug): core cpi (mom)
+      CPI (YoY) (Aug): cpi (yoy)
+      CPI (MoM) (Aug): cpi (mom)
+      Core CPI (MoM) (Sep): core cpi (mom)
+      CPI (MoM) (Sep): cpi (mom)
+      CPI (YoY) (Sep): cpi (yoy)
+      Core CPI (MoM) (Oct): core cpi (mom)
+      CPI (MoM) (Oct): cpi (mom)
+      CPI (YoY) (Oct): cpi (yoy)
+      Core CPI (MoM) (Nov): core cpi (mom)
+      CPI (MoM) (Nov): cpi (mom)
+      CPI (YoY) (Nov): cpi (yoy)
+    keywords: ["cpi", "consumer price date"]
+  
+  pce:
+    events:
+      Core PCE Price Index (MoM): core pce price index (mom)
+      Core PCE Price Index (YoY): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Dec): core pce price index (mom)
+      Core PCE Price Index (YoY) (Dec): core pce price index (yoy)
+      Core PCE Price Index (YoY) (Jan): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Jan): core pce price index (mom)
+      Core PCE Price Index (MoM) (Feb): core pce price index (mom)
+      Core PCE Price Index (YoY) (Feb): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Mar): core pce price index (mom)
+      Core PCE Price Index (YoY) (Mar): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Apr): core pce price index (mom)
+      Core PCE Price Index (YoY) (Apr): core pce price index (yoy)
+      Core PCE Price Index (YoY) (May): core pce price index (yoy)
+      Core PCE Price Index (MoM) (May): core pce price index (mom)
+      Core PCE Price Index (YoY) (Jun): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Jun): core pce price index (mom)
+      Core PCE Price Index (MoM) (Jul): core pce price index (mom)
+      Core PCE Price Index (YoY) (Jul): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Aug): core pce price index (mom)
+      Core PCE Price Index (YoY) (Aug): core pce price index (yoy)
+      Core PCE Price Index (YoY) (Sep): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Sep): core pce price index (mom)
+      Core PCE Price Index (YoY) (Oct): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Oct): core pce price index (mom)
+      Core PCE Price Index (YoY) (Nov): core pce price index (yoy)
+      Core PCE Price Index (MoM) (Nov): core pce price index (mom)   
+    keywords: ["pce", "personal consumption expenditures", "pce price index"]
+  
+  ppi:
+    events:
+      PPI (MoM): ppi (mom)
+      PPI (MoM) (Dec): ppi (mom)
+      PPI (MoM) (Jan): ppi (mom)
+      PPI (MoM) (Feb): ppi (mom)
+      PPI (MoM) (Mar): ppi (mom)
+      PPI (MoM) (Apr): ppi (mom)
+      PPI (MoM) (May): ppi (mom)
+      PPI (MoM) (Jun): ppi (mom)
+      PPI (MoM) (Jul): ppi (mom)
+      PPI (MoM) (Aug): ppi (mom)
+      PPI (MoM) (Sep): ppi (mom)
+      PPI (MoM) (Oct): ppi (mom)
+      PPI (MoM) (Nov): ppi (mom)
+    keywords: ["ppi", "producer price index"]
+
+  crude_oil_inventories:
+    events:
+      Crude Oil Inventories: crude oil inventories
+      Crude Oil Inventories (Dec): crude oil inventories
+      Crude Oil Inventories (Jan): crude oil inventories
+      Crude Oil Inventories (Feb): crude oil inventories
+      Crude Oil Inventories (Mar): crude oil inventories
+      Crude Oil Inventories (Apr): crude oil inventories
+      Crude Oil Inventories (May): crude oil inventories
+      Crude Oil Inventories (Jun): crude oil inventories
+      Crude Oil Inventories (Jul): crude oil inventories
+      Crude Oil Inventories (Aug): crude oil inventories
+      Crude Oil Inventories (Sep): crude oil inventories
+      Crude Oil Inventories (Oct): crude oil inventories
+      Crude Oil Inventories (Nov): crude oil inventories
+    keywords: ["crude oil inventories"]
+
+
+# Mismatch and error analysis 2:
+# The chairman of Fed changes, so I check the name manually and add another 2 names.
+monetary_policy:
+  fomc:
+    events:
+      FOMC Meeting Minutes: fomc meeting minutes
+      FOMC Statement: fomc statement
+      FOMC Press Conference: fomc press conference
+      FOMC Economic Projections: fomc economic projections
+      FOMC Member Powell Speaks: fomc member powell speaks
+    keywords: ["fomc", "federal open market committee", "federal open market"]
+
+  interest_rate:
+    events:
+      Fed Interest Rate Decision: fed interest rate decision
+    keywords: ["interest rate", "rate decision"]
+
+  fed_speeches:
+    events:
+      Fed Chair Powell Speaks: fed chairman speaks
+      Fed Chairman Bernanke Speaks: fed chairman speaks
+      Fed Chair Yellen Speaks: fed chairman speaks
+    keywords: ["fed speaks", "fed chair speaks", "fed official speech", "fed chair speech", "fed official speaks"]
+
+  fed_testimonies:
+    events:
+      Fed Chair Powell Testifies: fed chairman testifies
+      Fed Chairman Bernanke Testifies: fed chairman testifies
+      Fed Chair Yellen Testifies: fed chairman testifies
+    keywords: ["fed testimony", "fed chair testifies", "congress testimony", "fed testifies"]
+
+  fed_monetary_policy_report:
+    events:
+      Fed Monetary Policy Report: fed monetary policy report
+    keywords: ["fed report", "fed monetary policy report", "monetary policy"]
+
+
+
+labor_market_data:
+  nonfarm_payrolls:
+    events:
+      Nonfarm Payrolls: nonfarm payrolls
+      Nonfarm Payrolls (Dec): nonfarm payrolls
+      Nonfarm Payrolls (Jan): nonfarm payrolls
+      Nonfarm Payrolls (Feb): nonfarm payrolls
+      Nonfarm Payrolls (Mar): nonfarm payrolls
+      Nonfarm Payrolls (Apr): nonfarm payrolls
+      Nonfarm Payrolls (May): nonfarm payrolls
+      Nonfarm Payrolls (Jun): nonfarm payrolls
+      Nonfarm Payrolls (Jul): nonfarm payrolls
+      Nonfarm Payrolls (Aug): nonfarm payrolls
+      Nonfarm Payrolls (Sep): nonfarm payrolls
+      Nonfarm Payrolls (Oct): nonfarm payrolls
+      Nonfarm Payrolls (Nov): nonfarm payrolls    
+    keywords: ["nonfarm payrolls", "nfp"]
+
+  adp_nonfarm:
+    events:
+      ADP Nonfarm Employment Change: adp nonfarm employment change
+      ADP Nonfarm Employment Change (Dec): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Jan): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Feb): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Mar): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Apr): adp nonfarm employment change
+      ADP Nonfarm Employment Change (May): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Jun): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Jul): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Aug): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Sep): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Oct): adp nonfarm employment change
+      ADP Nonfarm Employment Change (Nov): adp nonfarm employment change
+    keywords: ["adp nonfarm", "nonfarm employment", "adp"]
+
+  unemployment_rate:
+    events:
+      Unemployment Rate: unemployment rate
+      Unemployment Rate (Dec): unemployment rate
+      Unemployment Rate (Jan): unemployment rate
+      Unemployment Rate (Feb): unemployment rate
+      Unemployment Rate (Mar): unemployment rate
+      Unemployment Rate (Apr): unemployment rate
+      Unemployment Rate (May): unemployment rate
+      Unemployment Rate (Jun): unemployment rate
+      Unemployment Rate (Jul): unemployment rate
+      Unemployment Rate (Aug): unemployment rate
+      Unemployment Rate (Sep): unemployment rate
+      Unemployment Rate (Oct): unemployment rate
+      Unemployment Rate (Nov): unemployment rate  
+    keywords: ["unemployment rate", "jobless rate"]
+  
+  jolts:
+    events:
+      JOLTS Job Openings: jolts job openings
+      JOLTS Job Openings (Nov): jolts job openings
+      JOLTS Job Openings (Dec): jolts job openings
+      JOLTS Job Openings (Jan): jolts job openings
+      JOLTS Job Openings (Feb): jolts job openings
+      JOLTS Job Openings (Mar): jolts job openings
+      JOLTS Job Openings (Apr): jolts job openings
+      JOLTS Job Openings (May): jolts job openings
+      JOLTS Job Openings (Jun): jolts job openings
+      JOLTS Job Openings (Jul): jolts job openings
+      JOLTS Job Openings (Aug): jolts job openings
+      JOLTS Job Openings (Sep): jolts job openings
+      JOLTS Job Openings (Oct): jolts job openings
+    keywords: ["jolts", "job openings", "job vacancies"]
+
+  jobless_claims:
+    events:
+      Initial Jobless Claims: initial jobless claims
+      Initial Jobless Claims (Dec): initial jobless claims
+      Initial Jobless Claims (Jan): initial jobless claims
+      Initial Jobless Claims (Feb): initial jobless claims
+      Initial Jobless Claims (Mar): initial jobless claims
+      Initial Jobless Claims (Apr): initial jobless claims
+      Initial Jobless Claims (May): initial jobless claims
+      Initial Jobless Claims (Jun): initial jobless claims
+      Initial Jobless Claims (Jul): initial jobless claims
+      Initial Jobless Claims (Aug): initial jobless claims
+      Initial Jobless Claims (Sep): initial jobless claims
+      Initial Jobless Claims (Oct): initial jobless claims
+      Initial Jobless Claims (Nov): initial jobless claims
+    keywords: ["jobless claims", "initial jobless claims"]
+  
+  average_hourly_earnings:
+    events:
+      Average Hourly Earnings (MoM): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Dec): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Jan): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Feb): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Mar): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Apr): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (May): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Jun): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Jul): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Aug): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Sep): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Oct): average hourly earnings (mom)
+      Average Hourly Earnings (MoM) (Nov): average hourly earnings (mom)
+    keywords: ["average hourly earnings"]
+
+
+
+gdp:
+  gdp:
+    events:
+      GDP (QoQ): gdp (qoq)
+      GDP (QoQ) (Q4): gdp (qoq)
+      GDP (QoQ) (Q1): gdp (qoq)
+      GDP (QoQ) (Q2): gdp (qoq)
+      GDP (QoQ) (Q3): gdp (qoq)   
+    keywords: ["gdp", "gross domestic product"]
+
+
+
+consumer:
+  consumer_confidence_index: 
+    events:
+      CB Consumer Confidence: consumer confidence
+      CB Consumer Confidence (Jan): consumer confidence
+      CB Consumer Confidence (Feb): consumer confidence
+      CB Consumer Confidence (Mar): consumer confidence
+      CB Consumer Confidence (Apr): consumer confidence
+      CB Consumer Confidence (May): consumer confidence
+      CB Consumer Confidence (Jun): consumer confidence
+      CB Consumer Confidence (Jul): consumer confidence
+      CB Consumer Confidence (Aug): consumer confidence
+      CB Consumer Confidence (Sep): consumer confidence
+      CB Consumer Confidence (Oct): consumer confidence
+      CB Consumer Confidence (Nov): consumer confidence
+      CB Consumer Confidence (Dec): consumer confidence
+    keywords: ["consumer confidence index", "cci", "consumer confidence"]
+
+  consumer_sentiment_index :
+    events:
+
+    keywords: ["consumer sentiment index", "csi", "consumer sentiment"]
+
+
+
+sales:
+  retail_sales:
+    events:
+      Core Retail Sales (MoM): retail sales (mom)
+      Retail Sales (MoM): retail sales (mom)
+      Core Retail Sales (MoM) (Dec): retail sales (mom)
+      Retail Sales (MoM) (Dec): retail sales (mom)
+      Core Retail Sales (MoM) (Jan): retail sales (mom)
+      Retail Sales (MoM) (Jan): retail sales (mom)
+      Core Retail Sales (MoM) (Feb): retail sales (mom)
+      Retail Sales (MoM) (Feb): retail sales (mom)
+      Core Retail Sales (MoM) (Mar): retail sales (mom)
+      Retail Sales (MoM) (Mar): retail sales (mom)
+      Core Retail Sales (MoM) (Apr): retail sales (mom)
+      Retail Sales (MoM) (Apr): retail sales (mom)
+      Core Retail Sales (MoM) (May): retail sales (mom)
+      Retail Sales (MoM) (May): retail sales (mom)
+      Core Retail Sales (MoM) (Jun): retail sales (mom)
+      Retail Sales (MoM) (Jun): retail sales (mom)
+      Core Retail Sales (MoM) (Jul): retail sales (mom)
+      Retail Sales (MoM) (Jul): retail sales (mom)
+      Core Retail Sales (MoM) (Aug): retail sales (mom)
+      Retail Sales (MoM) (Aug): retail sales (mom)
+      Core Retail Sales (MoM) (Sep): retail sales (mom)
+      Retail Sales (MoM) (Sep): retail sales (mom)
+      Core Retail Sales (MoM) (Oct): retail sales (mom)
+      Retail Sales (MoM) (Oct): retail sales (mom)
+      Core Retail Sales (MoM) (Nov): retail sales (mom)
+      Retail Sales (MoM) (Nov): retail sales (mom)
+    keywords: ["retail sales", "retail sales report", "retail sale"] 
+
+  home_sales:
+    events:
+      Existing Home Sales: existing home sales
+      New Home Sales: new home sales
+      Existing Home Sales (Dec): existing home sales
+      New Home Sales (Dec): new home sales
+      Existing Home Sales (Jan): existing home sales
+      New Home Sales (Jan): new home sales
+      Existing Home Sales (Feb): existing home sales
+      New Home Sales (Feb): new home sales
+      Existing Home Sales (Mar): existing home sales
+      New Home Sales (Mar): new home sales
+      Existing Home Sales (Apr): existing home sales
+      New Home Sales (Apr): new home sales
+      Existing Home Sales (May): existing home sales
+      New Home Sales (May): new home sales
+      Existing Home Sales (Jun): existing home sales
+      New Home Sales (Jun): new home sales
+      Existing Home Sales (Jul): existing home sales
+      New Home Sales (Jul): new home sales
+      Existing Home Sales (Aug): existing home sales
+      New Home Sales (Aug): new home sales
+      Existing Home Sales (Sep): existing home sales
+      New Home Sales (Sep): new home sales
+      Existing Home Sales (Oct): existing home sales
+      New Home Sales (Oct): new home sales
+      Existing Home Sales (Nov): existing home sales
+      New Home Sales (Nov): new home sales
+    keywords: ["home sale", "home sales", "house sale"]
+
+
+
+durable_goods_orders:
+  durable_goods_orders:
+    events:
+      Durable Goods Orders (MoM): durable goods orders
+      Durable Goods Orders (MoM) (Dec): durable goods orders
+      Durable Goods Orders (MoM) (Jan): durable goods orders
+      Durable Goods Orders (MoM) (Feb): durable goods orders
+      Durable Goods Orders (MoM) (Mar): durable goods orders
+      Durable Goods Orders (MoM) (Apr): durable goods orders
+      Durable Goods Orders (MoM) (May): durable goods orders
+      Durable Goods Orders (MoM) (Jun): durable goods orders
+      Durable Goods Orders (MoM) (Jul): durable goods orders
+      Durable Goods Orders (MoM) (Aug): durable goods orders
+      Durable Goods Orders (MoM) (Sep): durable goods orders
+      Durable Goods Orders (MoM) (Oct): durable goods orders
+      Durable Goods Orders (MoM) (Nov): durable goods orders
+    keywords: ["durable goods orders", "goods order"]
+
+# Mismatch and error analysis 1:
+# S&P is added manually because of the difference between "macro_event_2024.csv" and "incesting.com/economic-calendars 3stars".
+# After recheck, it turns out that there are 4 "S&P pmi" data in the year of 2025 in the raw data, which are not included on "investing.com/economic-calendar 3stars".
+pmi:
+  sp_global_services_pmi:
+    events:
+      S&P Global Services PMI: s&p global services pmi
+      S&P Global Services PMI (Jan): s&p global services pmi
+      S&P Global Services PMI (Feb): s&p global services pmi
+      S&P Global Services PMI (Mar): s&p global services pmi
+      S&P Global Services PMI (Apr): s&p global services pmi
+      S&P Global Services PMI (May): s&p global services pmi
+      S&P Global Services PMI (Jun): s&p global services pmi
+      S&P Global Services PMI (Jul): s&p global services pmi
+      S&P Global Services PMI (Aug): s&p global services pmi
+      S&P Global Services PMI (Sep): s&p global services pmi
+      S&P Global Services PMI (Oct): s&p global services pmi
+      S&P Global Services PMI (Nov): s&p global services pmi
+      S&P Global Services PMI (Dec): s&p global services pmi
+
+    keywords: ["s&p global services pmi"]
+
+  sp_global_manufacturing_pmi:
+    events:
+      S&P Global Manufacturing PMI: s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Jan): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Feb): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Mar): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Apr): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (May: s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Jun): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Jul): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Aug): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Sep): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Oct): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Nov): s&p global manufacturing pmi
+      S&P Global Manufacturing PMI (Dec): s&p global manufacturing pmi
+    keywords: ["s&p global manufacturing pmi"]
+
+  ism_manufacturing_pmi:
+    events:
+      ISM Manufacturing PMI: ism manufacturing pmi
+      ISM Manufacturing PMI (Dec): ism manufacturing pmi
+      ISM Manufacturing PMI (Jan): ism manufacturing pmi
+      ISM Manufacturing PMI (Feb): ism manufacturing pmi
+      ISM Manufacturing PMI (Mar): ism manufacturing pmi
+      ISM Manufacturing PMI (Apr): ism manufacturing pmi
+      ISM Manufacturing PMI (May): ism manufacturing pmi
+      ISM Manufacturing PMI (Jun): ism manufacturing pmi
+      ISM Manufacturing PMI (Jul): ism manufacturing pmi
+      ISM Manufacturing PMI (Aug): ism manufacturing pmi
+      ISM Manufacturing PMI (Sep): ism manufacturing pmi
+      ISM Manufacturing PMI (Oct): ism manufacturing pmi
+      ISM Manufacturing PMI (Nov): ism manufacturing pmi
+    keywords: ["ism manufacturing pmi"]
+
+  ism_non_manufacturing_pmi:
+    events: 
+      ISM Non-Manufacturing PMI: ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Dec): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Jan): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Feb): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Mar): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Apr): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (May): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Jun): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Jul): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Aug): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Sep): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Oct): ism non-manufacturing pmi
+      ISM Non-Manufacturing PMI (Nov): ism non-manufacturing pmi
+    keywords: ["ism non-manufacturing pmi"]
+
+  chicago_pmi:
+    events: 
+      Chicago PMI: chicago pmi
+      Chicago PMI (Jan): chicago pmi
+      Chicago PMI (Feb): chicago pmi
+      Chicago PMI (Mar): chicago pmi
+      Chicago PMI (Apr): chicago pmi
+      Chicago PMI (May): chicago pmi
+      Chicago PMI (Jun): chicago pmi
+      Chicago PMI (Jul): chicago pmi
+      Chicago PMI (Aug): chicago pmi    
+      Chicago PMI (Sep): chicago pmi
+      Chicago PMI (Oct): chicago pmi
+      Chicago PMI (Nov): chicago pmi
+      Chicago PMI (Dec): chicago pmi
+    keywords: ["chicago pmi"]
+
+  ism_manufacturing_prices:
+    events: 
+      ISM Manufacturing Prices: ism manufacturing prices
+      ISM Manufacturing Prices (Dec): ism manufacturing prices
+      ISM Manufacturing Prices (Jan): ism manufacturing prices
+      ISM Manufacturing Prices (Feb): ism manufacturing prices
+      ISM Manufacturing Prices (Mar): ism manufacturing prices
+      ISM Manufacturing Prices (Apr): ism manufacturing prices
+      ISM Manufacturing Prices (May): ism manufacturing prices
+      ISM Manufacturing Prices (Jun): ism manufacturing prices
+      ISM Manufacturing Prices (Jul): ism manufacturing prices
+      ISM Manufacturing Prices (Aug): ism manufacturing prices
+      ISM Manufacturing Prices (Sep): ism manufacturing prices
+      ISM Manufacturing Prices (Oct): ism manufacturing prices
+      ISM Manufacturing Prices (Nov): ism manufacturing prices
+    keywords: ["ism manufacturing prices"]
+
+  ism_non_manufacturing_prices:
+    events: 
+      ISM Non-Manufacturing Prices: ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Dec): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Jan): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Feb): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Mar): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Apr): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (May): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Jun): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Jul): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Aug): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Sep): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Oct): ism non-manufacturing prices
+      ISM Non-Manufacturing Prices (Nov): ism non-manufacturing prices
+    keywords: ["ism non-manufacturing prices"]
+
+
+
+regional_surveys:
+  philadelphia_fed:
+    events:
+      Philadelphia Fed Manufacturing Index: philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Jan): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Feb): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Mar): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Apr): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (May): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Jun): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Jul): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Aug): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Sep): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Oct): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Nov): philadelphia fed manufacturing index
+      Philadelphia Fed Manufacturing Index (Dec): philadelphia fed manufacturing index
+    keywords: ["philadelphia fed manufacturing index", "philadelphia fed"]
+
+
+
+treasury_market:
+  treasury_auction:
+    events:
+      10-Year Note Auction: 10-year note auction
+      10-Year Note Auction (Jan): 10-year note auction
+      10-Year Note Auction (Feb): 10-year note auction
+      10-Year Note Auction (Mar): 10-year note auction
+      10-Year Note Auction (Apr): 10-year note auction
+      10-Year Note Auction (May): 10-year note auction
+      10-Year Note Auction (Jun): 10-year note auction
+      10-Year Note Auction (Jul): 10-year note auction 
+      10-Year Note Auction (Aug): 10-year note auction
+      10-Year Note Auction (Sep): 10-year note auction
+      10-Year Note Auction (Oct): 10-year note auction
+      10-Year Note Auction (Nov): 10-year note auction
+      10-Year Note Auction (Dec): 10-year note auction
+      30-Year Bond Auction: 30-year bond auction
+      30-Year Bond Auction (Jan): 30-year bond auction
+      30-Year Bond Auction (Feb): 30-year bond auction
+      30-Year Bond Auction (Mar): 30-year bond auction
+      30-Year Bond Auction (Apr): 30-year bond auction
+      30-Year Bond Auction (May): 30-year bond auction
+      30-Year Bond Auction (Jun): 30-year bond auction
+      30-Year Bond Auction (Jul): 30-year bond auction
+      30-Year Bond Auction (Aug): 30-year bond auction
+      30-Year Bond Auction (Sep): 30-year bond auction
+      30-Year Bond Auction (Oct): 30-year bond auction
+      30-Year Bond Auction (Nov): 30-year bond auction
+      30-Year Bond Auction (Dec): 30-year bond auction
+    keywords: ["note auction", "bill auction", "bond auction"]
+   
+  treausury_official_speech:
+    events:
+      Sec Kashkari Speaks: sec kashkari speaks
+    keywords: ["sec speaks", "treasury speaks"] 
+
+
+  
+government:
+  president_speaks:
+    events:
+      U.S. President Biden Speaks: president speaks
+      U.S. President Trump Speaks: president speaks
+    keywords: ["president speaks", "president speech"]
+
+  president_election:
+    events:
+      U.S. Presidential Election: presidential election
+    keywords: ["president election", "presidential election"]
+
+  federal_budget:
+    events:
+      US Federal Budget: federal budget
+    keywords: ["federal budget"]
+
+
+
+# List of irrelevant events to delete directly
+delete:
+  - christmas
+  - thanksgiving
+  - martin luther king
+  - birthday
+  - good friday
+  - national day
+  - labor day
+  - independence day
+  - juneteenth
+  - memorial day
+  - new year's day
+  - presidents' day
+  - hurricane
+  - mourning
+  - holiday

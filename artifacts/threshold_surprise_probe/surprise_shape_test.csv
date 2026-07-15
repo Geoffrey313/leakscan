@@ -1,0 +1,3 @@
+case,trend_stat,p_value,interpretation
+observed_real_data,0.048179271708683476,0.41358641358641357,builds toward event?
+ramp_injection_beta0.3_onset-120,0.8599439775910365,0.015984015984015984,validation: ramp should build toward event

@@ -1,0 +1,211 @@
+scope,target_family,offset_minutes,information_stat,q_value_max_stat,cluster_id,is_significant,n_events,interpretation
+aggregate,Y_dir,-175,0.02685703038486902,0.998001998001998,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-170,0.06650970963034891,0.6773226773226774,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-165,0.07194152453800162,0.5944055944055944,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-160,0.043913147507336596,0.948051948051948,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-155,0.02501911824639659,0.999000999000999,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-150,0.054835339958065256,0.8381618381618382,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-145,0.05327678381320188,0.8591408591408591,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-140,0.05244390345885762,0.8661338661338661,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-135,0.052719614101937186,0.8661338661338661,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-130,0.04135163206621142,0.965034965034965,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-125,0.03501226748157948,0.993006993006993,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-120,0.039363874339205615,0.973026973026973,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-115,0.022020947050550417,1.0,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-110,0.025002629230579967,0.999000999000999,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-105,0.03311429893965709,0.996003996003996,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-100,0.021834009688058174,1.0,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-95,0.02762980348581117,0.998001998001998,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-90,0.04458980241517941,0.935064935064935,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-85,0.013806835895708133,1.0,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-80,0.0006285371859341459,1.0,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-75,0.02783730432997934,0.998001998001998,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-70,0.04286728247629769,0.9560439560439561,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-65,0.03133628269300131,0.997002997002997,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-60,0.0479773286257689,0.9080919080919081,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-55,0.05113168936440478,0.8811188811188811,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-50,0.04199239748925319,0.962037962037962,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-45,0.04671171556102722,0.9200799200799201,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-40,0.05618305191493423,0.8241758241758241,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-35,0.0568838550923531,0.8191808191808192,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-30,0.06293373949447101,0.7332667332667333,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-25,0.05044897728264366,0.8921078921078921,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-20,0.05544123615382238,0.8301698301698301,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-15,0.05956034196410432,0.7822177822177823,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-10,0.05367870005118446,0.8521478521478522,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_dir,-5,0.07515889066599878,0.5314685314685315,,False,616,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_abs,-175,0.2243891783368578,0.03496503496503497,,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-170,0.09941611235820265,0.3776223776223776,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-165,0.09003336471569676,0.4325674325674326,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-160,0.1508644961235109,0.16183816183816183,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-155,0.2875503413342711,0.004995004995004995,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-150,0.2860667932984023,0.004995004995004995,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-145,0.26777056210806366,0.00999000999000999,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-140,0.2830233149374702,0.004995004995004995,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-135,0.2810721626329071,0.006993006993006993,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-130,0.25117137802559686,0.01998001998001998,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-125,0.2516568100177979,0.01998001998001998,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-120,0.23334829238443447,0.030969030969030968,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-115,0.319617179644654,0.001998001998001998,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-110,0.3143953075159299,0.001998001998001998,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-105,0.29293888683765706,0.004995004995004995,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-100,0.31291987647168534,0.001998001998001998,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-95,0.23325207519987431,0.030969030969030968,1.0,True,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-90,0.17017595214089187,0.1048951048951049,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-85,0.15984080465839087,0.13586413586413587,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-80,0.15491177510256063,0.14785214785214784,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-75,0.1982047324223583,0.061938061938061936,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-70,0.030683505534284925,0.7902097902097902,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-65,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-60,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-55,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-50,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-45,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-40,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-35,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-30,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-25,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-20,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-15,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-10,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+aggregate,Y_abs,-5,,,,False,616,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_dir,-175,0.009561815908435693,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-170,0.10213744328220943,0.9600399600399601,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-165,0.07718007622710564,0.993006993006993,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-160,0.018455503555352252,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-155,0.27406524606951543,0.16683316683316685,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-150,0.06880225955366744,0.997002997002997,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-145,0.04131045929954419,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-140,0.034228682822847065,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-135,0.05400411330597768,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-130,0.04111725827902974,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-125,0.03514379425736726,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-120,0.02244963268449114,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-115,0.09456985417341633,0.9790209790209791,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-110,0.09423783297149864,0.9790209790209791,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-105,0.09651509722860589,0.9760239760239761,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-100,0.10231560555522941,0.9600399600399601,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-95,0.14815860517691473,0.7942057942057942,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-90,0.16026069026245793,0.7192807192807192,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-85,0.1305877045425308,0.8741258741258742,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-80,0.12578240231200183,0.8931068931068931,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-75,0.09121696325190366,0.9820179820179821,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-70,0.0706053090676156,0.997002997002997,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-65,0.13930630218222956,0.8401598401598401,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-60,0.016459063553904224,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-55,0.043936110617458675,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-50,0.062382167523184644,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-45,0.060906221176220625,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-40,0.05266741917648217,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-35,0.049376161954581436,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-30,0.05596489083680522,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-25,0.0724579501992017,0.996003996003996,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-20,0.05669608921273335,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-15,0.06243506550603753,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-10,0.0656466547781784,0.997002997002997,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_dir,-5,0.047225544858882904,1.0,,False,118,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_abs,-175,0.28662079028763066,0.022977022977022976,1.0,True,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-170,0.27931938774225146,0.026973026973026972,1.0,True,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-165,0.2434166776537914,0.04395604395604396,1.0,True,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-160,0.20792005596817487,0.07892107892107893,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-155,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-150,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-145,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-140,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-135,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-130,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-125,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-120,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-115,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-110,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-105,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-100,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-95,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-90,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-85,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-80,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-75,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-70,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-65,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-60,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-55,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-50,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-45,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-40,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-35,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-30,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-25,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-20,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-15,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-10,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_abs,-5,,,,False,118,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_dir,-175,0.12132521703812428,0.999000999000999,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-170,0.15392016002533282,0.9820179820179821,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-165,0.2949163165775631,0.6523476523476524,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-160,0.08874980654280488,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-155,0.17997486448941377,0.961038961038961,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-150,0.15205365252109604,0.983016983016983,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-145,0.156518759036707,0.981018981018981,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-140,0.10455347180109016,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-135,0.0671344408938304,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-130,0.03518696817080271,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-125,0.03916705340588748,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-120,0.11448833544198028,0.999000999000999,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-115,0.11350405753886106,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-110,0.10932571713847873,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-105,0.16347599360570864,0.978021978021978,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-100,0.2097328461177143,0.8871128871128872,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-95,0.0518540497639087,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-90,0.016886413596690193,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-85,0.02488843923620773,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-80,0.04178554785942395,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-75,0.0337289858207311,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-70,0.09329076985727218,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-65,0.04937995055485825,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-60,0.027919942280962697,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-55,0.038149181666619215,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-50,0.04450017859834517,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-45,0.026688696565733486,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-40,0.016956027835124503,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-35,0.025520471044349,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-30,0.05037388255029436,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-25,0.08856113060827808,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-20,0.06073993701396876,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-15,0.05751903272730998,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-10,0.05984652003273333,1.0,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_dir,-5,0.15628500998815645,0.981018981018981,,False,71,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_abs,-175,0.26353536851693676,0.058941058941058944,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-170,0.239144795898694,0.07492507492507493,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-165,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-160,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-155,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-150,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-145,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-140,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-135,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-130,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-125,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-120,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-115,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-110,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-105,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-100,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-95,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-90,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-85,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-80,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-75,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-70,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-65,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-60,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-55,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-50,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-45,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-40,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-35,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-30,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-25,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-20,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-15,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-10,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_abs,-5,,,,False,71,"anticipatory volatility/risk timing, not directional leakage"

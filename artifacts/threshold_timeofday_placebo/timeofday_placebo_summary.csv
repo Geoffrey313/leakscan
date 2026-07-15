@@ -1,0 +1,2 @@
+n_observed_events,n_placebo_draws,skipped_draws,observed_max_stat,placebo_max_stat_p95,min_q_value
+547,1000,0,0.5677312432866468,0.5659240168261525,0.04695304695304695

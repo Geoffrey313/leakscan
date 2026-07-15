@@ -1,0 +1,34 @@
+subcategory,n_events_panel,n_joined_surprise,n_usable_test,per_category_status
+crude_oil_inventories,260,260,260,powered (rho~0.15)
+jobless_claims,260,260,260,weak (rho~0.30 measured)
+home_sales,118,118,118,weak (rho~0.30 measured)
+nonfarm_payrolls,60,60,60,marginal (rho~0.50 measured)
+cpi,60,60,60,unstable near-miss
+gdp,60,60,60,marginal by n
+ism_manufacturing_pmi,60,60,60,marginal by n
+consumer_confidence_index,60,60,60,marginal by n
+chicago_pmi,60,60,60,marginal by n
+ism_non_manufacturing_pmi,60,60,60,marginal by n
+unemployment_rate,60,60,60,marginal by n
+retail_sales,60,60,60,marginal by n
+ppi,60,60,60,weak / no stable floor
+philadelphia_fed,60,60,60,marginal by n
+ism_manufacturing_prices,60,59,59,marginal by n
+durable_goods_orders,59,59,59,marginal by n
+average_hourly_earnings,60,59,59,marginal by n
+pce,59,59,59,marginal by n
+adp_nonfarm,58,58,58,marginal by n
+jolts,60,57,57,marginal by n
+interest_rate,40,40,40,underpowered
+ism_non_manufacturing_prices,60,22,22,underpowered
+sp_global_services_pmi,2,2,2,too few
+sp_global_manufacturing_pmi,2,2,2,too few
+fed_monetary_policy_report,9,0,0,no surprise data
+federal_budget,1,0,0,no surprise data
+fed_testimonies,37,0,0,no surprise data
+fomc,120,0,0,no surprise data
+fed_speeches,67,0,0,no surprise data
+president_election,2,0,0,no surprise data
+president_speaks,29,0,0,no surprise data
+treasury_auction,119,0,0,no surprise data
+treausury_official_speech,2,0,0,no surprise data

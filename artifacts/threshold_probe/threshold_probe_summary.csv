@@ -1,0 +1,7 @@
+scope,target_family,tau_hat,has_threshold,cluster_width,cluster_offsets,min_q_value,max_observed_stat,null_max_stat_p95,n_events,n_permutations,null_design,interpretation
+aggregate,Y_dir,none,False,0,,0.5314685314685315,0.07515889066599878,0.12478432493294452,616,1000,within_subcategory_max_stat,directional information; prior leak-free audits predict tau_hat=none
+aggregate,Y_abs,-155.0,True,13,"-155,-150,-145,-140,-135,-130,-125,-120,-115,-110,-105,-100,-95",0.001998001998001998,0.319617179644654,0.2066315594755432,616,1000,within_subcategory_max_stat,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/jobless_claims,Y_dir,none,False,0,,0.16683316683316685,0.27406524606951543,0.3427320862464362,118,1000,scope_max_stat,directional information; prior leak-free audits predict tau_hat=none
+subcategory/jobless_claims,Y_abs,-175.0,True,3,"-175,-170,-165",0.022977022977022976,0.28662079028763066,0.23477334926209492,118,1000,scope_max_stat,"anticipatory volatility/risk timing, not directional leakage"
+subcategory/crude_oil_inventories,Y_dir,none,False,0,,0.6523476523476524,0.2949163165775631,0.656559152900939,71,1000,scope_max_stat,directional information; prior leak-free audits predict tau_hat=none
+subcategory/crude_oil_inventories,Y_abs,none,False,0,,0.058941058941058944,0.26353536851693676,0.26621939471795353,71,1000,scope_max_stat,"anticipatory volatility/risk timing, not directional leakage"

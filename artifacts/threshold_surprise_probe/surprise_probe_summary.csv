@@ -1,0 +1,2 @@
+n_events,n_subcategories,tau_hat,has_threshold,min_q_value,observed_max_stat,null_max_stat_p95,n_draws
+1715,27,none,False,0.030969030969030968,0.0741168173626409,0.06953247911891368,1000

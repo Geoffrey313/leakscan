@@ -1,0 +1,2 @@
+statistic,tau_hat,min_q_value,observed_max_stat,null_max_stat_p95,n_events
+spearman_abs,none,0.12887112887112886,0.06072553911811516,0.06863355386229818,1715

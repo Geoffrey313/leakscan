@@ -1,0 +1,4 @@
+test,description,expected,n_events,tau_hat,min_q_value,observed_max_stat,offset_at_observed_max,null_max_stat_p95,n_significant_offsets
+real_data,Observed pre-event price moves versus official surprise,tau_hat=none; isolated hits allowed by scan noise,1715,none,0.03992015968063872,0.0741168173626409,-150,0.0710065433331568,1
+shuffled_labels,Surprise labels permuted within subcategory,tau_hat=none,1715,none,0.6307385229540918,0.03764585184388463,-150,0.06668965258276773,0
+perfect_leakage,Official surprise planted into S(t) from -30 minutes,tau_hat=-30,1715,-30,0.001996007984031936,1.0,-30,0.06836653603190092,7
