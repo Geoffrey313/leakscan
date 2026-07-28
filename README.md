@@ -1,4 +1,4 @@
-# leakscan: reproduction repository for "No News Before the News"
+# No News Before the News: reproduction repository
 
 Code, data, artifacts, and figures for the paper:
 
@@ -95,6 +95,9 @@ printable via `python reproduce.py tables --name <table>`:
 | `subperiod-disjoint-rev` | out-of-period signs, reverse: null (q=0.65) | `surprise_subperiod_signdisjoint_rev.csv` |
 | `ex2020-category` | ex-2020 per-category FDR: no survivor | `ex2020_category/surprise_category_probe.csv` |
 | `ex2020-anchor` | ex-2020 detection only at base -180 | `ex2020_anchor/surprise_base_anchor_sweep.csv` |
+| `orderflow` | order-flow channel null (max 0.045, q 0.48) | `channels/ofi_curve.csv` |
+| `liquidity` | liquidity/activity battery, null on the surprise | `channels/liquidity_curves.csv` |
+| `michigan` | 2013 benchmark: fires before (q<0.0005), silent after | `benchmark/michigan_2013_curve.csv` |
 
 The directional and magnitude companion targets are under
 `artifacts/threshold_probe/` and `artifacts/threshold_timeofday_placebo/`.
@@ -137,6 +140,9 @@ The stages, in the order `python reproduce.py run all` executes them:
 | `subperiod-disjoint-rev` | robustness | battery: 2023-25 signs applied out-of-period to 2021-22 |
 | `ex2020-category` | robustness | battery: per-category probe ex-2020 with FDR |
 | `ex2020-anchor` | robustness | battery: base-anchor sweep ex-2020 |
+| `orderflow` | extensions | order-flow channel audit on signed-volume imbalance |
+| `liquidity` | extensions | liquidity and activity battery against the surprise magnitude |
+| `michigan` | extensions | 2013 Michigan early-access benchmark on IVE prices |
 
 Each stage is an ordinary script under `scripts/` and can also be invoked
 directly (run from the repository root with `PYTHONPATH=.`); `reproduce.py list`

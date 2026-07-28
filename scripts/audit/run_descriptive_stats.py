@@ -2,19 +2,25 @@
 """
 Role: paper 2 -- descriptive statistics for the variables that enter the test.
 
-Publishes the distribution (N, mean, standard deviation, minimum, P25, median,
-P75, maximum) of the standardised surprise, the pre-release signal, and the
-post-release reaction, so the appendix descriptive table is generated from the
-same joined analysis sample the test uses, not typed by hand.
+Publishes the distribution (N, mean, standard deviation, P25, median, P75) of
+every variable the test uses, computed on the same joined analysis sample, so
+the appendix descriptive table is generated from the code rather than typed by
+hand. Minimum and maximum are deliberately omitted.
 
 Variables (one row each):
-  Y            standardised surprise Y_i (Equation for the target), pooled over
-               the analysis sample.
+  Y_surprise   standardised surprise Y_i (the primary target), pooled over the
+               analysis sample.
   S_terminal   pre-release signal S_i(-5) at the offset closest to release.
   S_grid       pre-release signal S_i(t) pooled over the whole evaluation grid
                T = {-175,...,-5} (one value per occurrence and offset).
-  J_react      post-release reaction log(P(+15)/P(-1)), the 15-minute move used
+  R_post       post-release move log(P(+15)/P(-1)), the 15-minute reaction used
                for sign alignment and the reliability bound.
+  R_post_abs   its absolute value, the magnitude auxiliary target of Section 7.
+  R_post_sign  its sign, the directional auxiliary target of Section 7.
+
+The order-flow and liquidity channels of Section 7 draw on a separate
+signed-volume feed that is not part of this price-only reproduction sample, so
+they are outside this table.
 
 Outputs -> papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/descriptive_stats.csv
 """
@@ -49,11 +55,9 @@ def _summary(name: str, values: np.ndarray) -> dict[str, object]:
         "n": int(v.size),
         "mean": float(np.mean(v)),
         "sd": float(np.std(v, ddof=1)),
-        "min": float(np.min(v)),
         "p25": float(np.percentile(v, 25)),
         "median": float(np.median(v)),
         "p75": float(np.percentile(v, 75)),
-        "max": float(np.max(v)),
     }
 
 
@@ -99,11 +103,15 @@ def main() -> None:
         p_post = price_map.get(dt + pd.Timedelta(minutes=args.reaction_post))
         reaction.append(float(np.log(p_post / p_pre)) if p_pre and p_post else np.nan)
 
+    reaction_arr = np.asarray(reaction, dtype=float)
+    finite_react = reaction_arr[np.isfinite(reaction_arr)]
     rows = [
-        _summary("Y", y),
+        _summary("Y_surprise", y),
         _summary("S_terminal", s_terminal),
         _summary("S_grid", s_grid),
-        _summary("J_react", np.asarray(reaction, dtype=float)),
+        _summary("R_post", reaction_arr),
+        _summary("R_post_abs", np.abs(reaction_arr)),
+        _summary("R_post_sign", np.sign(finite_react)),
     ]
     out = pd.DataFrame(rows)
     args.output_dir.mkdir(parents=True, exist_ok=True)

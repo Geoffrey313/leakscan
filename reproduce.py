@@ -206,9 +206,27 @@ STAGES = {
         ],
         "Battery: base-anchor sweep ex-2020",
     ),
+    "orderflow": (
+        "extensions",
+        "scripts/extensions/run_ofi_audit.py",
+        [],
+        "Order-flow channel: the audit on signed-volume imbalance instead of price",
+    ),
+    "liquidity": (
+        "extensions",
+        "scripts/extensions/run_liquidity_audit.py",
+        [],
+        "Liquidity battery: volume and price-impact activity against the surprise",
+    ),
+    "michigan": (
+        "extensions",
+        "scripts/extensions/run_michigan_2013.py",
+        [],
+        "2013 Michigan early-access benchmark on IVE, run with the paper's detector",
+    ),
 }
 
-GROUPS = ["audit", "validation", "robustness"]
+GROUPS = ["audit", "validation", "robustness", "extensions"]
 
 # ---------------------------------------------------------------------------
 # Figures: regenerated from artifacts/ via scripts/figures/run_paper_figures.py.
@@ -307,6 +325,18 @@ TABLES = {
     "ex2020-anchor": (
         "artifacts/threshold_surprise_probe/ex2020_anchor/surprise_base_anchor_sweep.csv",
         "Battery check: base-anchor sweep ex-2020 (detection only at -180)",
+    ),
+    "orderflow": (
+        "artifacts/channels/ofi_curve.csv",
+        "Order-flow channel information curves (full and through 2025-06)",
+    ),
+    "liquidity": (
+        "artifacts/channels/liquidity_curves.csv",
+        "Liquidity battery curves (log-volume, dollar volume, price-impact)",
+    ),
+    "michigan": (
+        "artifacts/benchmark/michigan_2013_curve.csv",
+        "2013 Michigan benchmark information curve, before vs after the shutdown",
     ),
 }
 

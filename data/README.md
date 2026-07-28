@@ -1,8 +1,11 @@
 # Data
 
-All inputs needed to reproduce the paper are included. The price data, event
-panel, and macroeconomic calendar were provided by Dimtech and are released
-publicly here with Dimtech's permission.
+All inputs needed to reproduce the paper are included. The Micro E-mini
+NASDAQ-100 price and volume data, the event panel, and the macroeconomic
+calendar were provided by Dimtech and are released publicly here with Dimtech's
+permission. The 2013 benchmark uses a third-party equity ETF feed, noted below.
+
+## Core surprise test
 
 | File | Description |
 |---|---|
@@ -10,9 +13,21 @@ publicly here with Dimtech's permission.
 | `subcategory_zscore_panel.csv.gz` | Fifteen-minute event-study panel; the audit uses it as the source of release timestamps. |
 | `macro_event_from_2000.csv` | Macroeconomic calendar with timestamp, event name, actual value, and consensus forecast. |
 
-The files are gzip-compressed where large; `pandas.read_csv` decompresses them
-transparently, so they can be passed directly to the scripts' `--price-data`,
-`--panel`, and `--macro` arguments.
+## Order-flow and liquidity channels
 
-The event-name taxonomy that maps raw calendar names to the paper's canonical
-subcategories is at `assets/reference/event_name_mapping.yaml`.
+| File | Description |
+|---|---|
+| `mnq_orderflow_2020_2026.parquet` | MNQ one-minute bars with volume, 2020 to 2026 (Datetime, Close, Volume, logret, signed_vol), where signed_vol is the bulk-volume-classification signed volume. Same instrument and prices as the core series, reconciled bar-for-bar; the volume column is what the core series lacked. Provided by Dimtech, released with permission. Brotli-compressed (Parquet); feeds the order-flow and liquidity stages. |
+
+## 2013 Michigan benchmark
+
+| File | Description |
+|---|---|
+| `kibot_ive/IVE_1min_2011_2014.parquet` | One-minute bars for IVE (an S&P 500 value ETF), 2011 to 2014, from the Kibot free guest feed. A liquid-enough equity proxy for the 09:55-versus-10:00 early-access window; used only for the 2013 positive-control benchmark. |
+| `michigan/metatrader_michigan_history.csv` | University of Michigan consumer-sentiment release history (release timestamp, actual, previous), used to date releases and form the random-walk surprise. |
+| `michigan/fred_umcsent.csv`, `michigan/michigan_ics_tbmics.csv`, `michigan/alfred_umcsent_latest_vintage_only.csv` | Public University of Michigan sentiment index series (FRED and ALFRED), for cross-checking the release values. |
+
+The gzip-compressed files decompress transparently under `pandas.read_csv`;
+Parquet files load with `pandas.read_parquet` (needs `pyarrow`). The event-name
+taxonomy that maps raw calendar names to the paper's canonical subcategories is
+at `assets/reference/event_name_mapping.yaml`.
