@@ -1,4 +1,4 @@
-# src/configs/shared_base_settings.py
+# src/common/shared_base_settings.py
 """
 Minimal settings module for the reproduction repository.
 

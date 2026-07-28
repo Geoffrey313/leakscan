@@ -34,7 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.visualization.plot_trend_zscore_scatter import (  # noqa: E402
+from src.figures.plot_trend_zscore_scatter import (  # noqa: E402
     TREND_COLORS,
     TREND_ORDER,
     classify_occurrences,
@@ -43,7 +43,7 @@ from src.visualization.plot_trend_zscore_scatter import (  # noqa: E402
     slugify,
     validate_panel,
 )
-from src.configs.shared_base_settings import PROJECT_ROOT  # noqa: E402
+from src.common.shared_base_settings import PROJECT_ROOT  # noqa: E402
 
 
 TOKENS = {

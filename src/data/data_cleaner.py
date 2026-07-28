@@ -1,3 +1,17 @@
+"""
+Data acquisition and cleaning for the reproduction pipeline.
+
+Loads the event-name mapping (YAML) that maps raw calendar names to the paper's
+canonical subcategories, cleans the macroeconomic news feed into typed actual
+and forecast columns, and concatenates the raw one-minute price files into the
+single price frame the analysis consumes.
+
+Inputs: the event-name mapping YAML, the raw macro calendar, and the raw price
+files under data/.
+Outputs: cleaned news DataFrames and the concatenated price DataFrame that feed
+every downstream stage (the surprise test, the subperiod battery, the figures).
+"""
+
 import re, sys, yaml
 import pandas as pd
 

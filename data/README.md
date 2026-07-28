@@ -1,6 +1,8 @@
 # Data
 
-All inputs needed to reproduce the paper are included.
+All inputs needed to reproduce the paper are included. The price data, event
+panel, and macroeconomic calendar were provided by Dimtech and are released
+publicly here with Dimtech's permission.
 
 | File | Description |
 |---|---|

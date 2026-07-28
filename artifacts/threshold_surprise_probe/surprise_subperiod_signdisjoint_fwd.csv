@@ -1,0 +1,2 @@
+period,start,end,n_events,n_subcategories,statistic,sign_aligned,sign_source,beta,detected,tau_hat,onset_recovered,n_significant_offsets,min_q_value,observed_max_stat,null_max_stat_p95
+y2325,2023-01-01,*,808,24,pearson,True,2021-01-01:2023-01-01,0.0,False,none,,0,0.09290709290709291,0.08983033542004676,0.09793221448970632

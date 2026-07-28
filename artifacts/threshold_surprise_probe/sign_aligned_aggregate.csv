@@ -1,0 +1,3 @@
+direction,n_test,n_categories,n_neg_signs,observed_max_stat,null_max_stat_p95,min_q_value,tau_hat,n_significant_offsets,n_draws
+A->B,829,21,11,0.06847494941448252,0.09978197734174128,0.3946053946053946,none,0,1000
+B->A,860,22,13,0.058861818451425095,0.09223346793420244,0.4115884115884116,none,0,1000

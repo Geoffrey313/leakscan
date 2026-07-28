@@ -1,3 +1,18 @@
+"""
+Feature construction and train/test splitting for the trend-prediction case.
+
+Builds the leak-free feature matrices behind the paper's motivating case: it
+labels each occurrence's trend from the standardised start and end returns,
+extracts the pre-release z-score sequence features, and forms chronological and
+random train/test splits per subcategory so estimation never looks ahead in
+time. This is the machinery that reconstructs the Sharpe artefact under
+leak-free features.
+
+Inputs: the subcategory z-score panel and the trend threshold.
+Outputs: labelled feature matrices and index splits consumed by the trend
+figures and the leak-free rebuild reported in the motivating section.
+"""
+
 import math
 import numpy as np
 import pandas as pd

@@ -64,6 +64,8 @@ def _bh_fdr(pvals: list[float]) -> list[float]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--start", default=None, help="subperiod start (inclusive)")
+    parser.add_argument("--end", default=None, help="subperiod end (exclusive)")
     parser.add_argument("--price-data", type=Path, required=True)
     parser.add_argument("--price-column", default="Close")
     parser.add_argument("--panel", type=Path, default=None)
@@ -92,6 +94,10 @@ def main() -> None:
     panel = pd.read_csv(panel_path, usecols=["subcategory", "datetime_occurrence"])
     panel["datetime_occurrence"] = pd.to_datetime(panel["datetime_occurrence"], errors="coerce")
     occ = panel.dropna().drop_duplicates()
+    if args.start is not None:
+        occ = occ[occ["datetime_occurrence"] >= pd.Timestamp(args.start)]
+    if args.end is not None:
+        occ = occ[occ["datetime_occurrence"] < pd.Timestamp(args.end)]
 
     rng = np.random.default_rng(args.seed)
     rows: list[dict[str, object]] = []

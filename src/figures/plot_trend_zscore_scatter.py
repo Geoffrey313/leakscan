@@ -31,8 +31,8 @@ from src.common.helpers import (  # noqa: E402
     normalize_zscore_column_name,
     resolve_optional_path,
 )
-from src.configs.shared_base_settings import PROJECT_ROOT, get_base_settings  # noqa: E402
-from src.trend_prediction.datasets import label_trend  # noqa: E402
+from src.common.shared_base_settings import PROJECT_ROOT, get_base_settings  # noqa: E402
+from src.engine.datasets import label_trend  # noqa: E402
 
 
 TREND_COLORS = {

@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+# reproduce.py
+"""
+Central orchestrator for the reproduction pipeline.
+
+Everything in the paper is reproduced from here:
+
+    python reproduce.py list                     show all stages, figures, and tables
+    python reproduce.py run all                  run the full pipeline (paper settings)
+    python reproduce.py run audit                run one group (audit | validation | robustness)
+    python reproduce.py run power-control        run one stage
+    python reproduce.py run all --quick          reduced draws, for a fast end-to-end check
+    python reproduce.py figures                  regenerate the audit figures from artifacts/
+    python reproduce.py figures --name power-curve
+    python reproduce.py tables                   print every paper table from artifacts/
+    python reproduce.py tables --name category
+    python reproduce.py verify                   check reference artifacts against the SHA-256 manifest
+
+Stages invoke the scripts under scripts/ with the exact settings used for the
+paper; fresh outputs go to each script's --output directory (default: a new
+tree under output/ or papers/, never overwriting the reference artifacts in
+artifacts/). Run from the repository root.
+
+Determinism is enforced by a committed SHA-256 manifest of the reference
+artifacts (artifacts/SHA256SUMS.txt): every number in the paper hashes to a
+fixed digest, and `verify` fails if any reference artifact has drifted. After a
+fresh `run`, compare the new outputs under output/ or papers/ against artifacts/
+to confirm the pipeline still reproduces them.
+"""
+
+import argparse
+import hashlib
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+# Shipped inputs (see data/README.md).
+PRICES = "data/concatenated_price_data.csv.gz"
+PANEL = "data/subcategory_zscore_panel.csv.gz"
+MACRO = "data/macro_event_from_2000.csv"
+MAPPING = "assets/reference/event_name_mapping.yaml"
+WINDOWS = "data/event_windows.csv"
+
+DATA = ["--price-data", PRICES, "--panel", PANEL]
+
+# ---------------------------------------------------------------------------
+# Stage registry: name -> (group, script, arguments, description).
+# Arguments are exactly the settings used for the paper's reported numbers.
+# ---------------------------------------------------------------------------
+STAGES = {
+    "surprise-probe": (
+        "audit",
+        "scripts/audit/run_threshold_surprise_probe.py",
+        DATA + ["--macro", MACRO, "--mapping", MAPPING, "--draws", "1000"],
+        "Aggregate surprise audit: information curve, max-stat null, onset rule",
+    ),
+    "category-probe": (
+        "audit",
+        "scripts/audit/run_surprise_category_probe.py",
+        DATA + ["--draws", "1000"],
+        "Per-category audit with per-category positive controls and FDR",
+    ),
+    "descriptive-stats": (
+        "audit",
+        "scripts/audit/run_descriptive_stats.py",
+        DATA,
+        "Descriptive statistics of the surprise, signal, and reaction variables",
+    ),
+    "power-control": (
+        "validation",
+        "scripts/validation/run_surprise_power_control.py",
+        DATA + ["--base-offset", "-180", "--draws", "1000"],
+        "Positive control: injected-leakage detection-floor sweep",
+    ),
+    "plumbing": (
+        "validation",
+        "scripts/validation/run_surprise_plumbing_check.py",
+        DATA + ["--draws", "500"],
+        "Validity: perfect-leakage and shuffled-label plumbing tests",
+    ),
+    "robustness": (
+        "robustness",
+        "scripts/robustness/run_surprise_robustness.py",
+        DATA + ["--draws", "500", "--seeds", "1", "2", "3", "4", "5"],
+        "Multi-seed power curve and Spearman-statistic null",
+    ),
+    "shape-test": (
+        "robustness",
+        "scripts/robustness/run_surprise_shape_test.py",
+        DATA + ["--draws", "1000", "--ramp-beta", "0.3"],
+        "Build-toward-release trend test with ramp positive control",
+    ),
+    "anchor-sweep": (
+        "robustness",
+        "scripts/robustness/run_surprise_base_anchor_sweep.py",
+        DATA + ["--draws", "1000"],
+        "Base-anchor robustness sweep",
+    ),
+    "timeofday-placebo": (
+        "robustness",
+        "scripts/robustness/run_threshold_timeofday_placebo.py",
+        [
+            "--price-data", PRICES, "--price-column", "Close",
+            "--panel", PANEL, "--event-windows", WINDOWS,
+            "--draws", "1000",
+        ],
+        "Time-of-day placebo for the magnitude target",
+    ),
+    "sign-aligned": (
+        "audit",
+        "scripts/audit/run_sign_aligned_aggregate.py",
+        DATA + ["--draws", "1000"],
+        "Cross-fitted sign-aligned aggregate test (disjoint train/test signs)",
+    ),
+    "sign-aligned-power": (
+        "validation",
+        "scripts/validation/run_sign_aligned_power.py",
+        DATA + ["--draws", "1000", "--seeds", "1", "2", "3", "4", "5"],
+        "Power certification of the sign-aligned aggregate test",
+    ),
+    "kappa-bound": (
+        "robustness",
+        "scripts/robustness/run_kappa_bound.py",
+        DATA,
+        "Surprise-reliability kappa lower bound and information-floor multiplier",
+    ),
+    "subperiod": (
+        "robustness",
+        "scripts/robustness/run_surprise_subperiod.py",
+        DATA + [
+            "--draws", "1000",
+            "--periods", "full:*:*", "ex2020:2021-01-01:*", "y2020:*:2021-01-01",
+        ],
+        "Subperiod rerun (full / ex-2020 / 2020-only) with per-subperiod floor check",
+    ),
+    "subperiod-spearman": (
+        "robustness",
+        "scripts/robustness/run_surprise_subperiod.py",
+        DATA + [
+            "--draws", "1000", "--statistic", "spearman",
+            "--periods", "full:*:*", "ex2020:2021-01-01:*",
+        ],
+        "Battery: rank-statistic rerun of the ex-2020 candidate",
+    ),
+    "subperiod-signaligned": (
+        "robustness",
+        "scripts/robustness/run_surprise_subperiod.py",
+        DATA + [
+            "--draws", "1000", "--sign-align",
+            "--periods", "full:*:*", "ex2020:2021-01-01:*",
+        ],
+        "Battery: same-sample sign-aligned rerun of the ex-2020 candidate",
+    ),
+    "subperiod-split": (
+        "robustness",
+        "scripts/robustness/run_surprise_subperiod.py",
+        DATA + [
+            "--draws", "1000",
+            "--periods", "y2122:2021-01-01:2023-01-01", "y2325:2023-01-01:*",
+            "--tag", "_split",
+        ],
+        "Battery: 2021-22 vs 2023-25 split of the ex-2020 candidate",
+    ),
+    "subperiod-disjoint-fwd": (
+        "robustness",
+        "scripts/robustness/run_surprise_subperiod.py",
+        DATA + [
+            "--draws", "1000", "--sign-align",
+            "--sign-period", "2021-01-01:2023-01-01",
+            "--periods", "y2325:2023-01-01:*",
+            "--tag", "_signdisjoint_fwd",
+        ],
+        "Battery: 2021-22 signs applied out-of-period to 2023-25",
+    ),
+    "subperiod-disjoint-rev": (
+        "robustness",
+        "scripts/robustness/run_surprise_subperiod.py",
+        DATA + [
+            "--draws", "1000", "--sign-align",
+            "--sign-period", "2023-01-01:*",
+            "--periods", "y2122:2021-01-01:2023-01-01",
+            "--tag", "_signdisjoint_rev",
+        ],
+        "Battery: 2023-25 signs applied out-of-period to 2021-22",
+    ),
+    "ex2020-category": (
+        "robustness",
+        "scripts/audit/run_surprise_category_probe.py",
+        DATA + [
+            "--draws", "1000", "--start", "2021-01-01",
+            "--output-dir",
+            "papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/ex2020_category",
+        ],
+        "Battery: per-category probe ex-2020 with FDR",
+    ),
+    "ex2020-anchor": (
+        "robustness",
+        "scripts/robustness/run_surprise_base_anchor_sweep.py",
+        DATA + [
+            "--draws", "1000", "--start", "2021-01-01",
+            "--output-dir",
+            "papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/ex2020_anchor",
+        ],
+        "Battery: base-anchor sweep ex-2020",
+    ),
+}
+
+GROUPS = ["audit", "validation", "robustness"]
+
+# ---------------------------------------------------------------------------
+# Figures: regenerated from artifacts/ via scripts/figures/run_paper_figures.py.
+# The module's paths are rebound to this repository's layout; fresh figures go
+# to output/figures so the reference figures in figures/ stay untouched.
+# ---------------------------------------------------------------------------
+FIGURES = {
+    "information-curve": "fig_information_curve",
+    "null-distribution": "fig_null_distribution",
+    "power-curve": "fig_power_curve",
+    "plumbing": "fig_plumbing_validation",
+    "subcategory-counts": "fig_subcategory_counts",
+    "companion-curves": "threshold_probe_curves",
+}
+
+# ---------------------------------------------------------------------------
+# Tables: every table in the paper, printed from the reference artifacts.
+# ---------------------------------------------------------------------------
+TABLES = {
+    "aggregate": (
+        "artifacts/threshold_surprise_probe/surprise_probe_summary.csv",
+        "Aggregate surprise audit (n, max statistic, null p95, min q, onset)",
+    ),
+    "support": (
+        "artifacts/threshold_surprise_probe/subcategory_counts_extended.csv",
+        "Event universe and per-category support",
+    ),
+    "descriptive-stats": (
+        "artifacts/threshold_surprise_probe/descriptive_stats.csv",
+        "Descriptive statistics (N, mean, sd, min, P25, median, P75, max)",
+    ),
+    "plumbing": (
+        "artifacts/threshold_surprise_probe/surprise_plumbing_tests.csv",
+        "Validity controls (real data, shuffled labels, perfect leakage)",
+    ),
+    "power": (
+        "artifacts/threshold_surprise_probe/surprise_power_multiseed.csv",
+        "Multi-seed detection grid (the certified floor)",
+    ),
+    "category": (
+        "artifacts/threshold_surprise_probe/surprise_category_probe.csv",
+        "Per-category surprise audit with FDR",
+    ),
+    "anchor": (
+        "artifacts/threshold_surprise_probe/surprise_base_anchor_sweep.csv",
+        "Base-anchor robustness sweep",
+    ),
+    "shape": (
+        "artifacts/threshold_surprise_probe/surprise_shape_test.csv",
+        "Build-toward-release trend test and ramp control",
+    ),
+    "spearman": (
+        "artifacts/threshold_surprise_probe/surprise_spearman_null.csv",
+        "Rank-statistic confirmation of the aggregate null",
+    ),
+    "sign-aligned": (
+        "artifacts/threshold_surprise_probe/sign_aligned_aggregate.csv",
+        "Cross-fitted sign-aligned aggregate test (both directions)",
+    ),
+    "sign-aligned-power": (
+        "artifacts/threshold_surprise_probe/sign_aligned_power.csv",
+        "Certified detection floor of the sign-aligned test",
+    ),
+    "kappa-bound": (
+        "artifacts/threshold_surprise_probe/kappa_bound.csv",
+        "Surprise-reliability kappa lower bound and floor multiplier",
+    ),
+    "subperiod": (
+        "artifacts/threshold_surprise_probe/surprise_subperiod.csv",
+        "Subperiod rerun: full null, ex-2020 candidate, 2020-only underpowered",
+    ),
+    "subperiod-spearman": (
+        "artifacts/threshold_surprise_probe/surprise_subperiod_spearman.csv",
+        "Battery check: rank statistic on the ex-2020 candidate (no cluster)",
+    ),
+    "subperiod-signaligned": (
+        "artifacts/threshold_surprise_probe/surprise_subperiod_signaligned.csv",
+        "Battery check: same-sample sign alignment (max falls 0.089 to 0.045)",
+    ),
+    "subperiod-split": (
+        "artifacts/threshold_surprise_probe/surprise_subperiod_split.csv",
+        "Battery check: 2021-22 vs 2023-25 split (signal only in 2021-22)",
+    ),
+    "subperiod-disjoint-fwd": (
+        "artifacts/threshold_surprise_probe/surprise_subperiod_signdisjoint_fwd.csv",
+        "Battery check: 2021-22 signs applied out-of-period to 2023-25 (null)",
+    ),
+    "subperiod-disjoint-rev": (
+        "artifacts/threshold_surprise_probe/surprise_subperiod_signdisjoint_rev.csv",
+        "Battery check: 2023-25 signs applied out-of-period to 2021-22 (null)",
+    ),
+    "ex2020-category": (
+        "artifacts/threshold_surprise_probe/ex2020_category/surprise_category_probe.csv",
+        "Battery check: per-category probe ex-2020 with FDR (no survivor)",
+    ),
+    "ex2020-anchor": (
+        "artifacts/threshold_surprise_probe/ex2020_anchor/surprise_base_anchor_sweep.csv",
+        "Battery check: base-anchor sweep ex-2020 (detection only at -180)",
+    ),
+}
+
+
+def _run_stage(name: str, draws: str | None, quick: bool) -> int:
+    group, script, args, desc = STAGES[name]
+    args = list(args)
+    if quick:
+        draws = draws or "100"
+        if "--seeds" in args:
+            i = args.index("--seeds")
+            args = args[: i + 1] + ["1", "2"] + args[i + 6:]
+    if draws and "--draws" in args:
+        args[args.index("--draws") + 1] = draws
+    print(f"\n=== [{group}] {name}: {desc}")
+    print("    " + " ".join([script] + args))
+    env = dict(os.environ, PYTHONPATH=str(ROOT))
+    return subprocess.call([sys.executable, script] + args, cwd=ROOT, env=env)
+
+
+def cmd_run(target: str, draws: str | None, quick: bool) -> None:
+    if target == "all":
+        names = list(STAGES)
+    elif target in GROUPS:
+        names = [n for n, s in STAGES.items() if s[0] == target]
+    elif target in STAGES:
+        names = [target]
+    else:
+        sys.exit(f"unknown stage or group: {target!r} (see: python reproduce.py list)")
+    failed = [n for n in names if _run_stage(n, draws, quick) != 0]
+    if failed:
+        sys.exit(f"\nFAILED: {', '.join(failed)}")
+    print(f"\nAll {len(names)} stage(s) completed.")
+
+
+def cmd_figures(name: str | None, no_tex: bool) -> None:
+    sys.path.insert(0, str(ROOT))
+    from scripts.figures import run_paper_figures as m
+
+    # Rebind the module's paths to this repository's layout.
+    m.SURPRISE = ROOT / "artifacts" / "threshold_surprise_probe"
+    m.PROBE = ROOT / "artifacts" / "threshold_probe"
+    m.FIGS = ROOT / "output" / "figures"
+    m.FIGS.mkdir(parents=True, exist_ok=True)
+    m._style()
+    if no_tex:
+        import matplotlib.pyplot as plt
+        plt.rcParams["text.usetex"] = False
+    names = [name] if name else list(FIGURES)
+    for n in names:
+        if n not in FIGURES:
+            sys.exit(f"unknown figure: {n!r} (choices: {', '.join(FIGURES)})")
+        print(f"figure {n}:")
+        getattr(m, FIGURES[n])()
+    print(f"\nWrote {len(names)} figure(s) to {m.FIGS} "
+          "(reference figures in figures/ are untouched). The p1_* figures come "
+          "from the companion study and ship pre-rendered in figures/.")
+
+
+def cmd_tables(name: str | None) -> None:
+    import pandas as pd
+    names = [name] if name else list(TABLES)
+    for n in names:
+        if n not in TABLES:
+            sys.exit(f"unknown table: {n!r} (choices: {', '.join(TABLES)})")
+        path, desc = TABLES[n]
+        print(f"\n=== {n}: {desc}\n    ({path})")
+        print(pd.read_csv(ROOT / path).to_string(index=False))
+
+
+MANIFEST = "artifacts/SHA256SUMS.txt"
+
+
+def _sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _reference_artifacts() -> list[Path]:
+    """Every reference CSV under artifacts/, the outputs the paper's numbers cite."""
+    return sorted((ROOT / "artifacts").rglob("*.csv"))
+
+
+def cmd_verify(update: bool) -> None:
+    manifest_path = ROOT / MANIFEST
+    files = _reference_artifacts()
+    if update:
+        lines = [f"{_sha256(p)}  {p.relative_to(ROOT).as_posix()}" for p in files]
+        manifest_path.write_text("\n".join(lines) + "\n")
+        print(f"Wrote {len(lines)} checksums to {MANIFEST}")
+        return
+    if not manifest_path.exists():
+        sys.exit(f"no manifest at {MANIFEST}; create it with: "
+                 f"python reproduce.py verify --update")
+    expected: dict[str, str] = {}
+    for line in manifest_path.read_text().splitlines():
+        if line.strip():
+            digest, rel = line.split(maxsplit=1)
+            expected[rel.strip()] = digest
+    present = {p.relative_to(ROOT).as_posix() for p in files}
+    ok = mismatched = missing = 0
+    for rel, digest in sorted(expected.items()):
+        path = ROOT / rel
+        if not path.exists():
+            print(f"MISSING  {rel}")
+            missing += 1
+        elif _sha256(path) == digest:
+            ok += 1
+        else:
+            print(f"MISMATCH {rel}")
+            mismatched += 1
+    unlisted = sorted(present - set(expected))
+    for rel in unlisted:
+        print(f"UNLISTED {rel}")
+    print(f"\n{ok} ok, {mismatched} mismatched, {missing} missing, "
+          f"{len(unlisted)} unlisted (of {len(expected)} in manifest)")
+    if mismatched or missing:
+        sys.exit("verification FAILED: reference artifacts have drifted from the manifest")
+    if unlisted:
+        sys.exit("verification INCOMPLETE: new artifacts are not in the manifest "
+                 "(refresh it with: python reproduce.py verify --update)")
+    print("All reference artifacts match the manifest.")
+
+
+def cmd_list() -> None:
+    print("Stages (python reproduce.py run <stage|group|all>):")
+    for g in GROUPS:
+        print(f"  [{g}]")
+        for n, (grp, _, _, desc) in STAGES.items():
+            if grp == g:
+                print(f"    {n:<20} {desc}")
+    print("\nFigures (python reproduce.py figures [--name X]):")
+    for n in FIGURES:
+        print(f"    {n}")
+    print("\nTables (python reproduce.py tables [--name X]):")
+    for n, (_, desc) in TABLES.items():
+        print(f"    {n:<12} {desc}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("list", help="show all stages, figures, and tables")
+    p_run = sub.add_parser("run", help="run a stage, a group, or the full pipeline")
+    p_run.add_argument("target", help="stage name, group name, or 'all'")
+    p_run.add_argument("--draws", help="override the permutation draw count")
+    p_run.add_argument("--quick", action="store_true",
+                       help="fast end-to-end check (reduced draws and seeds)")
+    p_fig = sub.add_parser("figures", help="regenerate audit figures from artifacts/")
+    p_fig.add_argument("--name", help="regenerate a single figure")
+    p_fig.add_argument("--no-tex", action="store_true",
+                       help="render without LaTeX text (no TeX installation needed)")
+    p_tab = sub.add_parser("tables", help="print the paper's tables from artifacts/")
+    p_tab.add_argument("--name", help="print a single table")
+    p_ver = sub.add_parser("verify", help="check reference artifacts against the SHA-256 manifest")
+    p_ver.add_argument("--update", action="store_true",
+                       help="rewrite the manifest from the current artifacts/")
+    a = parser.parse_args()
+    if a.command == "list":
+        cmd_list()
+    elif a.command == "run":
+        cmd_run(a.target, a.draws, a.quick)
+    elif a.command == "figures":
+        cmd_figures(a.name, a.no_tex)
+    elif a.command == "tables":
+        cmd_tables(a.name)
+    elif a.command == "verify":
+        cmd_verify(a.update)
+
+
+if __name__ == "__main__":
+    main()

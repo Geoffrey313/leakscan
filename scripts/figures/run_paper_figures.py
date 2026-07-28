@@ -30,7 +30,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.configs.shared_base_settings import PROJECT_ROOT  # noqa: E402
+from src.common.shared_base_settings import PROJECT_ROOT  # noqa: E402
 
 P2 = PROJECT_ROOT / "papers" / "paper2_leakage_audit"
 P1_ART = PROJECT_ROOT / "papers" / "paper1_spurious_predictability" / "artifacts"
@@ -444,8 +444,8 @@ _ZPANEL_STEMS = {
 
 def p1_zscore_panels() -> None:
     from src.common.helpers import resolve_optional_path
-    from src.configs.shared_base_settings import get_base_settings
-    from src.visualization.plot_trend_zscore_scatter import (
+    from src.common.shared_base_settings import get_base_settings
+    from src.figures.plot_trend_zscore_scatter import (
         classify_occurrences,
         label_panel,
         plot_subcategory as plot_zscore_subcategory,

@@ -1,3 +1,17 @@
+"""
+Shared filesystem and dataframe helpers used across the reproduction pipeline.
+
+Provides the small utilities that several modules would otherwise duplicate:
+resolving optional paths relative to the repository root, preparing output
+directories, saving dataframes, and normalising the z-score column and
+event-window frames to the names the analysis code expects. Pure helpers with
+no side effects beyond the filesystem writes they are asked to perform.
+
+Inputs: paths and pandas DataFrames passed by callers.
+Outputs: resolved Path objects and normalised DataFrames; writes CSVs on disk.
+Serves every stage indirectly; imported by the data and trend modules.
+"""
+
 import pandas as pd
 from pathlib import Path
 

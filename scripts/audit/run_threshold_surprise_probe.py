@@ -19,9 +19,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.data_pipeline.data_cleaner import load_mapping
+from src.data.data_cleaner import load_mapping
 
-DEFAULT_MACRO = Path("data/macro_event_from_2000.csv")  # restricted input, see data/README.md
+DEFAULT_MACRO = Path("data/macro_event_from_2000.csv")
 DEFAULT_MAPPING = Path("assets/reference/event_name_mapping.yaml")
 DEFAULT_PANEL = Path("results/NASDAQ-F15-L180/processed_data/subcategory_zscore_panel.csv")
 DEFAULT_OUTPUT = Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe")
@@ -208,7 +208,10 @@ def main() -> None:
         [
             {
                 "n_events": n,
-                "n_subcategories": int(occ.merge(surprises, on="subcategory").subcategory.nunique()),
+                # count categories actually present in the joined analysis sample
+                # (a subcategory-only merge overcounts: it picks up panel categories
+                # with a calendar surprise on some date outside the panel window)
+                "n_subcategories": int(samples["subcategory"].nunique()),
                 "tau_hat": "none" if tau_hat is None else tau_hat,
                 "has_threshold": tau_hat is not None,
                 "min_q_value": float(np.nanmin(q)),

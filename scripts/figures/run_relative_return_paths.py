@@ -30,8 +30,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src.common.helpers import resolve_optional_path
-from src.configs.shared_base_settings import PROJECT_ROOT, get_base_settings
-from src.visualization.plot_trend_relative_return_paths import (
+from src.common.shared_base_settings import PROJECT_ROOT, get_base_settings
+from src.figures.plot_trend_relative_return_paths import (
     apply_chart_theme,
     build_relative_return_panel,
     plot_subcategory,

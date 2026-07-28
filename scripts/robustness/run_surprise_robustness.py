@@ -147,7 +147,7 @@ def main():
     print(f"n_events={n}  seeds={args.seeds}  draws={args.draws}\n")
     print("(1) Multi-seed power curve (detection rate vs injected leakage):")
     print(power.to_string(index=False))
-    print("\n(2) Alternative statistic — Spearman rank correlation, aggregate null:")
+    print("\n(2) Alternative statistic, Spearman rank correlation, aggregate null:")
     print(pd.DataFrame([spear]).to_string(index=False))
 
 

@@ -52,6 +52,8 @@ def _within_perm(y, groups, rng):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--start", default=None, help="subperiod start (inclusive)")
+    ap.add_argument("--end", default=None, help="subperiod end (exclusive)")
     ap.add_argument("--price-data", type=Path, required=True)
     ap.add_argument("--price-column", default="Close")
     ap.add_argument("--panel", type=Path, required=True)
@@ -68,6 +70,10 @@ def main():
     panel = pd.read_csv(args.panel, usecols=["subcategory", "datetime_occurrence"])
     panel["datetime_occurrence"] = pd.to_datetime(panel["datetime_occurrence"], errors="coerce")
     occ = panel.dropna().drop_duplicates()
+    if args.start is not None:
+        occ = occ[occ["datetime_occurrence"] >= pd.Timestamp(args.start)]
+    if args.end is not None:
+        occ = occ[occ["datetime_occurrence"] < pd.Timestamp(args.end)]
 
     rows = []
     for base in args.bases:
