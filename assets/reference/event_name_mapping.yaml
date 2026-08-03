@@ -369,7 +369,7 @@ durable_goods_orders:
     keywords: ["durable goods orders", "goods order"]
 
 # Mismatch and error analysis 1:
-# S&P is added manually because of the difference between "macro_event_2024.csv" and "incesting.com/economic-calendars 3stars".
+# S&P is added manually because of the difference between "macro_event_2024.csv" and "investing.com/economic-calendars 3stars".
 # After recheck, it turns out that there are 4 "S&P pmi" data in the year of 2025 in the raw data, which are not included on "investing.com/economic-calendar 3stars".
 pmi:
   sp_global_services_pmi:

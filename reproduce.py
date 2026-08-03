@@ -54,7 +54,7 @@ STAGES = {
     "surprise-probe": (
         "audit",
         "scripts/audit/run_threshold_surprise_probe.py",
-        DATA + ["--macro", MACRO, "--mapping", MAPPING, "--draws", "1000"],
+        DATA + ["--macro", MACRO, "--mapping", MAPPING, "--draws", "50000"],
         "Aggregate surprise audit: information curve, max-stat null, onset rule",
     ),
     "category-probe": (
@@ -72,7 +72,8 @@ STAGES = {
     "power-control": (
         "validation",
         "scripts/validation/run_surprise_power_control.py",
-        DATA + ["--base-offset", "-180", "--draws", "1000"],
+        DATA + ["--base-offset", "-180", "--draws", "1000",
+                "--betas", "0.0", "0.05", "0.075", "0.1", "0.15", "0.2"],
         "Positive control: injected-leakage detection-floor sweep",
     ),
     "plumbing": (
@@ -84,7 +85,7 @@ STAGES = {
     "robustness": (
         "robustness",
         "scripts/robustness/run_surprise_robustness.py",
-        DATA + ["--draws", "500", "--seeds", "1", "2", "3", "4", "5"],
+        DATA + ["--draws", "1000", "--seeds", "1", "2", "3", "4", "5"],
         "Multi-seed power curve and Spearman-statistic null",
     ),
     "shape-test": (
@@ -112,7 +113,7 @@ STAGES = {
     "sign-aligned": (
         "audit",
         "scripts/audit/run_sign_aligned_aggregate.py",
-        DATA + ["--draws", "1000"],
+        DATA + ["--draws", "50000"],
         "Cross-fitted sign-aligned aggregate test (disjoint train/test signs)",
     ),
     "sign-aligned-power": (
@@ -186,6 +187,28 @@ STAGES = {
         ],
         "Battery: 2023-25 signs applied out-of-period to 2021-22",
     ),
+    "strata-year": (
+        "robustness",
+        "scripts/audit/run_threshold_surprise_probe.py",
+        DATA + [
+            "--macro", MACRO, "--mapping", MAPPING, "--draws", "50000",
+            "--strata", "category-year",
+            "--output-dir",
+            "papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/strata_year",
+        ],
+        "Stratified null: aggregate omnibus/cluster under category-by-year permutations",
+    ),
+    "strata-era": (
+        "robustness",
+        "scripts/audit/run_threshold_surprise_probe.py",
+        DATA + [
+            "--macro", MACRO, "--mapping", MAPPING, "--draws", "50000",
+            "--strata", "category-era",
+            "--output-dir",
+            "papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/strata_era",
+        ],
+        "Stratified null: aggregate omnibus/cluster under category-by-era permutations",
+    ),
     "ex2020-category": (
         "robustness",
         "scripts/audit/run_surprise_category_probe.py",
@@ -224,6 +247,12 @@ STAGES = {
         [],
         "2013 Michigan early-access benchmark on IVE, run with the paper's detector",
     ),
+    "price-oos": (
+        "extensions",
+        "scripts/extensions/run_price_oos.py",
+        [],
+        "Price channel on the extended 2020-2026 sample (the order-flow comparison)",
+    ),
 }
 
 GROUPS = ["audit", "validation", "robustness", "extensions"]
@@ -242,6 +271,14 @@ FIGURES = {
     "companion-curves": "threshold_probe_curves",
 }
 
+# Extension figures, regenerated from artifacts/ via
+# scripts/extensions/run_extension_figures.py (needs the orderflow, price-oos,
+# and michigan stages to have produced their artifacts).
+EXT_FIGURES = {
+    "channels": "fig_channels",
+    "michigan-2013": "fig_michigan_2013",
+}
+
 # ---------------------------------------------------------------------------
 # Tables: every table in the paper, printed from the reference artifacts.
 # ---------------------------------------------------------------------------
@@ -249,6 +286,14 @@ TABLES = {
     "aggregate": (
         "artifacts/threshold_surprise_probe/surprise_probe_summary.csv",
         "Aggregate surprise audit (n, max statistic, null p95, min q, onset)",
+    ),
+    "strata-year": (
+        "artifacts/threshold_surprise_probe/strata_year/surprise_probe_summary.csv",
+        "Aggregate audit under category-by-year permutation strata",
+    ),
+    "strata-era": (
+        "artifacts/threshold_surprise_probe/strata_era/surprise_probe_summary.csv",
+        "Aggregate audit under category-by-era permutation strata",
     ),
     "support": (
         "artifacts/threshold_surprise_probe/subcategory_counts_extended.csv",
@@ -330,6 +375,10 @@ TABLES = {
         "artifacts/channels/ofi_curve.csv",
         "Order-flow channel information curves (full and through 2025-06)",
     ),
+    "price-oos": (
+        "artifacts/channels/price_curve.csv",
+        "Price channel information curves (full, through 2025-06, and hold-out)",
+    ),
     "liquidity": (
         "artifacts/channels/liquidity_curves.csv",
         "Liquidity battery curves (log-volume, dollar volume, price-impact)",
@@ -385,12 +434,24 @@ def cmd_figures(name: str | None, no_tex: bool) -> None:
     if no_tex:
         import matplotlib.pyplot as plt
         plt.rcParams["text.usetex"] = False
-    names = [name] if name else list(FIGURES)
+    all_figs = {**FIGURES, **EXT_FIGURES}
+    names = [name] if name else list(all_figs)
+    ext = None
     for n in names:
-        if n not in FIGURES:
-            sys.exit(f"unknown figure: {n!r} (choices: {', '.join(FIGURES)})")
-        print(f"figure {n}:")
-        getattr(m, FIGURES[n])()
+        if n in FIGURES:
+            print(f"figure {n}:")
+            getattr(m, FIGURES[n])()
+        elif n in EXT_FIGURES:
+            if ext is None:
+                from scripts.extensions import run_extension_figures as ext
+                ext.figstyle.apply()
+                if no_tex:
+                    import matplotlib.pyplot as plt
+                    plt.rcParams["text.usetex"] = False
+            print(f"figure {n}:")
+            getattr(ext, EXT_FIGURES[n])()
+        else:
+            sys.exit(f"unknown figure: {n!r} (choices: {', '.join(all_figs)})")
     print(f"\nWrote {len(names)} figure(s) to {m.FIGS} "
           "(reference figures in figures/ are untouched). The p1_* figures come "
           "from the companion study and ship pre-rendered in figures/.")
@@ -472,7 +533,7 @@ def cmd_list() -> None:
             if grp == g:
                 print(f"    {n:<20} {desc}")
     print("\nFigures (python reproduce.py figures [--name X]):")
-    for n in FIGURES:
+    for n in {**FIGURES, **EXT_FIGURES}:
         print(f"    {n}")
     print("\nTables (python reproduce.py tables [--name X]):")
     for n, (_, desc) in TABLES.items():

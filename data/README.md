@@ -11,7 +11,7 @@ permission. The 2013 benchmark uses a third-party equity ETF feed, noted below.
 |---|---|
 | `concatenated_price_data.csv.gz` | Micro E-mini NASDAQ-100 (MNQ) one-minute bars, 2020 to 2025, as concatenated by the project pipeline (Datetime, Open, Close, High, Low, Average). Timestamps in Asia/Shanghai; the scripts convert to America/New_York. |
 | `subcategory_zscore_panel.csv.gz` | Fifteen-minute event-study panel; the audit uses it as the source of release timestamps. |
-| `macro_event_from_2000.csv` | Macroeconomic calendar with timestamp, event name, actual value, and consensus forecast. |
+| `macro_event_from_2000.csv` | Macroeconomic calendar with timestamp, event name, actual value, and consensus forecast, extending to June 2026. The core panel-based test is bounded by the panel (2020 to 2025); the extension stages build events from this calendar directly, so it supplies the full 2020 to 2026 extension sample and the post-June-2025 hold-out year. |
 
 ## Order-flow and liquidity channels
 

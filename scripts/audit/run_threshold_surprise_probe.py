@@ -8,6 +8,15 @@ I_surprise(t) = |corr(S_i(t), surprise_z_i)| over a grid of pre-event offsets,
 where S_i(t) = log(P_{t} / P_{-180}) is the signed pre-event price move using only
 prices at or before offset t. The null shuffles the surprise within subcategory
 and takes the max stat across offsets (whole-curve FWER control).
+
+Two-level inference. The max statistic is the omnibus flatness test: any single
+offset relating to the surprise rejects it. The leakage-form alternative,
+however, predicts a contiguous footprint (the two-offset onset rule), so the
+decision rule itself is also run as an exact test: the cluster statistic is the
+maximum over adjacent offset pairs of the smaller of the two information values,
+recomputed on every permutation draw, and reported with its own exact q. An
+isolated single-offset crossing can reject the omnibus test while leaving the
+cluster test null; that pair of numbers is the paper's two-level result.
 """
 
 from __future__ import annotations
@@ -123,6 +132,7 @@ def _build_samples(
         row: dict[str, object] = {
             "subcategory": str(record.subcategory),
             "surprise_z": float(record.surprise_z),
+            "occurrence": dt,
         }
         for offset in offsets:
             price = price_map.get(dt + pd.Timedelta(minutes=offset))
@@ -148,6 +158,19 @@ def _curve(samples: pd.DataFrame, y: np.ndarray, offsets: list[int]) -> np.ndarr
     )
 
 
+def _cluster_stat(curve: np.ndarray) -> float:
+    """Cluster-level statistic: max over adjacent offset pairs of the smaller of
+    the two information values. This is the exact-test form of the two-offset
+    onset rule; a large value requires two neighbouring offsets to be jointly
+    elevated, which is the contiguous footprint the leakage alternative predicts.
+    Pairs with a missing member are skipped."""
+    pair_min = np.fmin(curve[:-1], curve[1:])
+    valid = ~(np.isnan(curve[:-1]) | np.isnan(curve[1:]))
+    if not valid.any():
+        return np.nan
+    return float(np.max(pair_min[valid]))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--price-data", type=Path, required=True)
@@ -160,6 +183,19 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=20260706)
     parser.add_argument("--base-offset", type=int, default=-180)
     parser.add_argument("--min-cluster", type=int, default=2)
+    parser.add_argument(
+        "--strata",
+        choices=["category", "category-year", "category-era"],
+        default="category",
+        help=(
+            "Permutation strata. 'category' is the paper's baseline (exchangeability "
+            "within subcategory over the full window). 'category-year' and "
+            "'category-era' (pre/post 2023) restrict shuffles to category-by-period "
+            "cells, exact under the weaker assumption of local exchangeability; used "
+            "as the regime-robustness rerun. The observed curve is unchanged, only "
+            "the null draws differ."
+        ),
+    )
     args = parser.parse_args()
 
     offsets = list(range(-175, 0, 5))
@@ -176,21 +212,41 @@ def main() -> None:
     y = samples["surprise_z"].to_numpy(dtype=float)
     observed = _curve(samples, y, offsets)
 
-    # within-subcategory permutation groups (preserve category composition)
-    group_index = [
-        np.where(samples["subcategory"].to_numpy() == c)[0]
-        for c in samples["subcategory"].unique()
-    ]
+    # permutation groups; the baseline preserves category composition, the
+    # stratified variants additionally preserve the period composition
+    if args.strata == "category":
+        strata_key = samples["subcategory"].astype(str)
+    elif args.strata == "category-year":
+        strata_key = (
+            samples["subcategory"].astype(str)
+            + "|" + samples["occurrence"].dt.year.astype(str)
+        )
+    else:  # category-era: pre/post 2023 split
+        era = np.where(samples["occurrence"] < pd.Timestamp("2023-01-01"), "e1", "e2")
+        strata_key = samples["subcategory"].astype(str) + "|" + era
+    strata_arr = strata_key.to_numpy()
+    group_index = [np.where(strata_arr == c)[0] for c in pd.unique(strata_arr)]
     rng = np.random.default_rng(args.seed)
     null_max = np.empty(args.draws, dtype=float)
+    null_cluster = np.empty(args.draws, dtype=float)
     for d in range(args.draws):
         perm = y.copy()
         for idx in group_index:
             perm[idx] = rng.permutation(y[idx])
-        null_max[d] = np.nanmax(_curve(samples, perm, offsets))
+        # one permuted curve feeds both statistics; the RNG stream is unchanged,
+        # so null_max remains byte-identical to earlier runs of this stage
+        perm_curve = _curve(samples, perm, offsets)
+        null_max[d] = np.nanmax(perm_curve)
+        null_cluster[d] = _cluster_stat(perm_curve)
 
     q = np.array([(1.0 + np.sum(null_max >= stat)) / (args.draws + 1.0) for stat in observed])
     sig = q <= 0.05
+
+    # leakage-form (cluster-level) exact test: the two-offset rule as a statistic
+    cluster_observed = _cluster_stat(observed)
+    cluster_q = float(
+        (1.0 + np.sum(null_cluster >= cluster_observed)) / (args.draws + 1.0)
+    )
 
     # tau_hat: earliest offset starting a run of >= min_cluster significant offsets
     tau_hat = None
@@ -217,6 +273,10 @@ def main() -> None:
                 "min_q_value": float(np.nanmin(q)),
                 "observed_max_stat": float(np.nanmax(observed)),
                 "null_max_stat_p95": float(np.nanquantile(null_max, 0.95)),
+                "cluster_stat_observed": cluster_observed,
+                "cluster_q_value": cluster_q,
+                "null_cluster_stat_p95": float(np.nanquantile(null_cluster, 0.95)),
+                "strata": args.strata,
                 "n_draws": args.draws,
             }
         ]
@@ -227,7 +287,16 @@ def main() -> None:
     pd.DataFrame({"null_max_stat": null_max}).to_csv(
         args.output_dir / "surprise_null_maxima.csv", index=False
     )
+    # Same for the cluster-level (leakage-form) null, for the two-level figure.
+    pd.DataFrame({"null_cluster_stat": null_cluster}).to_csv(
+        args.output_dir / "surprise_null_cluster.csv", index=False
+    )
     print(summary.to_string(index=False))
+    print(
+        f"\ntwo-level inference: omnibus min q = {float(np.nanmin(q)):.4f} | "
+        f"leakage-form cluster stat = {cluster_observed:.4f}, "
+        f"cluster q = {cluster_q:.4f} (null p95 {float(np.nanquantile(null_cluster, 0.95)):.4f})"
+    )
     print("\ncurve (offset, stat, q, sig):")
     print(curve_df.to_string(index=False))
 

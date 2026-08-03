@@ -1,6 +1,10 @@
 # Versions the paper's results were produced with.
+# Requires Python >= 3.11 (pandas 3.0 drops 3.10).
 pandas==3.0.3
 numpy==2.4.3
 scipy==1.17.1
 matplotlib==3.10.8
 PyYAML==6.0.3
+# Parquet engine for the extension stages (order flow, liquidity, Michigan,
+# price-OOS), which read data/*.parquet via pandas.read_parquet.
+pyarrow==23.0.1

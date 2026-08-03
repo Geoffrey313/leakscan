@@ -1,0 +1,2 @@
+n_events,n_subcategories,tau_hat,has_threshold,min_q_value,observed_max_stat,null_max_stat_p95,cluster_stat_observed,cluster_q_value,null_cluster_stat_p95,strata,n_draws
+1715,24,none,False,0.04137917241655167,0.0741168173626409,0.07240798538515367,0.060455351633457416,0.08583828323433532,0.06559167602392445,category-year,50000

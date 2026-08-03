@@ -75,7 +75,7 @@ printable via `python reproduce.py tables --name <table>`:
 
 | Table | Paper result | Artifact |
 |---|---|---|
-| `aggregate` | n=1,715, max 0.074, q=0.031 at -150, no onset | `surprise_probe_summary.csv` |
+| `aggregate` | n=1,715, max 0.074, q=0.028 at -150 (B=50k), no onset | `surprise_probe_summary.csv` |
 | `power` | 0/5 detections below 0.10, 5/5 from 0.125 | `surprise_power_multiseed.csv` |
 | `plumbing` | perfect leakage recovered at -30; shuffled labels null | `surprise_plumbing_tests.csv` |
 | `category` | per-category audit, all null after FDR | `surprise_category_probe.csv` |
@@ -84,7 +84,7 @@ printable via `python reproduce.py tables --name <table>`:
 | `spearman` | rank statistic confirms the null | `surprise_spearman_null.csv` |
 | `support` | event universe and support gradient | `subcategory_counts_extended.csv` |
 | `descriptive-stats` | N, mean, sd, min, P25, median, P75, max of the test variables | `descriptive_stats.csv` |
-| `sign-aligned` | cross-fitted, both directions null (q=0.39, q=0.41) | `sign_aligned_aggregate.csv` |
+| `sign-aligned` | cross-fitted, both directions null (q=0.38, q=0.43) | `sign_aligned_aggregate.csv` |
 | `sign-aligned-power` | per-direction floor certified (~0.12) | `sign_aligned_power.csv` |
 | `kappa-bound` | CPI kappa>=0.16, floor multiplier <=2.5 | `kappa_bound.csv` |
 | `subperiod` | full null; ex-2020 candidate (q=0.012) | `surprise_subperiod.csv` |
@@ -95,7 +95,10 @@ printable via `python reproduce.py tables --name <table>`:
 | `subperiod-disjoint-rev` | out-of-period signs, reverse: null (q=0.65) | `surprise_subperiod_signdisjoint_rev.csv` |
 | `ex2020-category` | ex-2020 per-category FDR: no survivor | `ex2020_category/surprise_category_probe.csv` |
 | `ex2020-anchor` | ex-2020 detection only at base -180 | `ex2020_anchor/surprise_base_anchor_sweep.csv` |
-| `orderflow` | order-flow channel null (max 0.045, q 0.48) | `channels/ofi_curve.csv` |
+| `strata-year` | category-by-year stratified null: omnibus q=0.041, cluster q=0.086 | `strata_year/surprise_probe_summary.csv` |
+| `strata-era` | category-by-era stratified null: omnibus q=0.032, cluster q=0.073 | `strata_era/surprise_probe_summary.csv` |
+| `orderflow` | order-flow channel null, full n=2,113 and hold-out n=391 | `channels/ofi_curve.csv` |
+| `price-oos` | price channel on the extended 2020-2026 sample | `channels/price_curve.csv` |
 | `liquidity` | liquidity/activity battery, null on the surprise | `channels/liquidity_curves.csv` |
 | `michigan` | 2013 benchmark: fires before (q<0.0005), silent after | `benchmark/michigan_2013_curve.csv` |
 
@@ -140,7 +143,10 @@ The stages, in the order `python reproduce.py run all` executes them:
 | `subperiod-disjoint-rev` | robustness | battery: 2023-25 signs applied out-of-period to 2021-22 |
 | `ex2020-category` | robustness | battery: per-category probe ex-2020 with FDR |
 | `ex2020-anchor` | robustness | battery: base-anchor sweep ex-2020 |
+| `strata-year` | robustness | aggregate omnibus/cluster under category-by-year permutation strata |
+| `strata-era` | robustness | aggregate omnibus/cluster under category-by-era permutation strata |
 | `orderflow` | extensions | order-flow channel audit on signed-volume imbalance |
+| `price-oos` | extensions | price channel on the extended 2020-2026 sample (order-flow comparison) |
 | `liquidity` | extensions | liquidity and activity battery against the surprise magnitude |
 | `michigan` | extensions | 2013 Michigan early-access benchmark on IVE prices |
 
@@ -176,7 +182,7 @@ fifteen-minute panel of the same market; its figures ship pre-rendered as
 
 ## Environment
 
-Python 3.10 or later. Versions pinned in `requirements.txt` are the ones the
+Python 3.11 or later. Versions pinned in `requirements.txt` are the ones the
 paper's results were produced with. Figure regeneration uses LaTeX text
 rendering to match the manuscript; pass `--no-tex` to `reproduce.py figures` if no
 TeX installation is available.
