@@ -1,4 +1,4 @@
-# scripts/robustness/run_surprise_subperiod.py
+# src/analysis/robustness/run_surprise_subperiod.py
 """Subperiod robustness for the aggregate Y_surprise audit.
 
 Addresses the subperiod-stability question "is the null a 2020/COVID regime
@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
-_PROBE_PATH = Path("scripts/audit/run_threshold_surprise_probe.py")
+_PROBE_PATH = Path("src/analysis/audit/run_threshold_surprise_probe.py")
 
 
 def _load_probe_module():

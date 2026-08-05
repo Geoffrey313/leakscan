@@ -1,4 +1,4 @@
-# scripts/figures/run_paper_figures.py
+# src/figures/run_paper_figures.py
 """
 Role: regenerate every figure in the paper from the archived artifacts.
 
@@ -162,7 +162,7 @@ def fig_power_curve() -> None:
     ax.plot(
         grid["beta"], grid["detection_rate"],
         color=OBSERVED, lw=1.8, marker="o", ms=6,
-        label=r"detection rate (5 seeds)",
+        label=r"detection rate (100 seeds)",
     )
     ax.axvline(
         0.125, color=FLAG, lw=1.3, ls="--",

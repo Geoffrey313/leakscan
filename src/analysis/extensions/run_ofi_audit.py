@@ -1,4 +1,4 @@
-# scripts/extensions/run_ofi_audit.py
+# src/analysis/extensions/run_ofi_audit.py
 """
 Paper 2 macro-surprise audit, run on ORDER FLOW instead of price.
 
@@ -24,7 +24,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 ART = PROJECT_ROOT / "papers" / "paper2_leakage_audit" / "artifacts" / "channels"
 ART.mkdir(parents=True, exist_ok=True)
 OFP = PROJECT_ROOT / "data" / "mnq_orderflow_2020_2026.parquet"

@@ -1,4 +1,4 @@
-# scripts/extensions/run_michigan_2013.py
+# src/analysis/extensions/run_michigan_2013.py
 """
 The 2013 Michigan early-access episode as a real-world positive control -- run
 with THE PAPER'S OWN DETECTOR, so the audit framework is validated on a known leak
@@ -47,13 +47,13 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve()
-BENCH = HERE.parents[1]
+BENCH = HERE.parents[2]
 sys.path.insert(0, str(HERE.parent))
 from run_ofi_audit import curve, audit  # noqa: E402  (identical methodology)
 
-IVE = HERE.parents[2] / "data" / "kibot_ive" / "IVE_1min_2011_2014.parquet"
-HIST = HERE.parents[2] / "data" / "michigan" / "metatrader_michigan_history.csv"
-ART = HERE.parents[2] / "papers" / "paper2_leakage_audit" / "artifacts" / "benchmark"
+IVE = HERE.parents[3] / "data" / "kibot_ive" / "IVE_1min_2011_2014.parquet"
+HIST = HERE.parents[3] / "data" / "michigan" / "metatrader_michigan_history.csv"
+ART = HERE.parents[3] / "papers" / "paper2_leakage_audit" / "artifacts" / "benchmark"
 ART.mkdir(parents=True, exist_ok=True)
 SHUTDOWN = pd.Timestamp("2013-07-01")
 BASE, OFFS = -15, list(range(-14, 0))       # 09:45 base; 09:46..09:59

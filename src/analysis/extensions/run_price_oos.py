@@ -1,4 +1,4 @@
-# scripts/extensions/run_price_oos.py
+# src/analysis/extensions/run_price_oos.py
 """
 Paper 2 macro-surprise audit on the PRICE channel, extended + out-of-sample.
 

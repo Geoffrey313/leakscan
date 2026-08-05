@@ -1,4 +1,4 @@
-# scripts/figures/run_relative_return_paths.py
+# src/figures/run_relative_return_paths.py
 """
 Role: paper 2 (surprise audit) figure -- relative-return paths, on Paper 2's sample.
 
@@ -38,7 +38,7 @@ from src.figures.plot_trend_relative_return_paths import (
     summarize_relative_returns,
     validate_price_panel,
 )
-from scripts.audit.run_threshold_surprise_probe import (
+from src.analysis.audit.run_threshold_surprise_probe import (
     DEFAULT_MAPPING,
     _load_surprise,
 )

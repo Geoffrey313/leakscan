@@ -22,11 +22,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-_PROBE = Path("scripts/audit/run_threshold_surprise_probe.py")
+_PROBE = Path("src/analysis/audit/run_threshold_surprise_probe.py")
 
 
 def _load_probe():

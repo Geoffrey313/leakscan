@@ -1,4 +1,4 @@
-# scripts/extensions/run_extension_figures.py
+# src/analysis/extensions/run_extension_figures.py
 """
 Regenerate the two main-text extension figures from the archived artifacts:
 
@@ -29,7 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import figstyle  # noqa: E402
 
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]
 BENCH = ROOT / "artifacts" / "benchmark"
 CHAN = ROOT / "artifacts" / "channels"
 FIGDIR = ROOT / "output" / "figures"

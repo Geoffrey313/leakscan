@@ -1,7 +1,16 @@
+# Manuscripts and archived material (never published)
+manuscript/
+archive/
+
 # Fresh script outputs (reference artifacts are tracked in artifacts/)
 results/
 output/
 papers/
+
+# Internal / non-published docs (audits, reviews) — must never ship
+docs/internal/
+review/
+.paper-audit.conf
 
 # Python
 __pycache__/

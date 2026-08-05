@@ -4,7 +4,7 @@ Code, data, artifacts, and figures for the paper:
 
 > **No News Before the News**
 > A power-validated test of information leakage around macroeconomic releases.
-> G. Ducournau, Y. Wang, J. Li.
+> Author: Anonymous (double-blind review).
 
 The paper asks whether the content of scheduled macroeconomic announcements is
 reflected in index-futures prices before the official release. The answer, on
@@ -16,8 +16,30 @@ own power by recovering synthetic leakage planted in the real data.
 Everything needed to reproduce the paper is in this repository: the analysis
 code, the input data, the archived artifacts underlying every reported number,
 and the figures. The manuscript itself is not distributed here. The input data
-were provided by Dimtech and are released publicly with Dimtech's permission
+were provided by the data provider and are released publicly with the provider's permission
 (see `data/README.md`).
+
+## Research question and hypotheses
+
+The paper asks a single question: is the content of a scheduled macroeconomic
+announcement, its surprise relative to consensus, reflected in index-futures
+prices before the official release, above a strength the test can certify?
+
+The alternative is formalised as two implications tested against a common null.
+Under the null the pre-release information curve `I(t) = |corr(S(t), Y)|` — the
+absolute correlation between the pre-release signal at offset `t` and the surprise
+`Y` — is flat at zero at every offset.
+
+- **H1 (level).** There is a contiguous band of offsets over which `I(t)` is
+  positive, with an onset defined as the earliest offset beginning a run of at
+  least two jointly significant grid points.
+- **H2 (shape).** The footprint strengthens towards the release, measured by the
+  rank-trend statistic `T = spearman(t, I(t))` with `t` increasing towards zero.
+
+A positive finding is credited only when the footprint is both elevated (H1) and
+building (H2). The main result answers both: the omnibus flatness null is only
+marginally rejected (q=0.028) and the leakage-form test does not reject (cluster
+q=0.067), a powered negative down to an induced correlation near 0.12.
 
 ## Quick start
 
@@ -40,21 +62,30 @@ path (the same relative path they use in the research tree they were extracted
 from), and fresh figures go to `output/figures/`. Compare a fresh run against
 `artifacts/` to verify reproduction.
 
+The tracked `artifacts/` and `figures/` are a deliberate choice. A pure
+reproduction repository would ship only code and regenerate every result, but
+here the archived outputs serve as the hashed reference that makes two things
+possible: reading every paper number without running the pipeline, and the
+`python reproduce.py verify` check that recomputes each artifact and compares its
+SHA-256 against the committed manifest. Fresh runs never touch these files, so
+they remain a fixed baseline rather than mutable state; the code is still the
+sole source of every value.
+
 ## Repository layout
 
 ```
 reproduce.py              orchestrator: runs stages, figures, and tables
 data/                input data (one-minute prices, event panel, macro calendar, event windows)
-scripts/             runnable analysis stages, invoked by the entry point
-  audit/             the surprise audit (aggregate and per-category probes)
-  validation/        positive controls: power certification and plumbing tests
-  robustness/        multi-seed, shape, base-anchor, and time-of-day checks
-  figures/           figure generation from the artifacts
-src/                 library code the scripts import, split by role
+src/                 all reproduction code, split by role
   common/            shared helpers and the repo-local settings module
-  data/              data acquisition and cleaning (calendar, prices)
+  data/              data reading and cleaning (calendar, prices)
   engine/            feature construction for the trend-prediction case
-  figures/           plotting helpers for the trend figures
+  analysis/          the runnable analysis stages, invoked by the entry point
+    audit/           the surprise audit (aggregate and per-category probes)
+    validation/      positive controls: power certification and plumbing tests
+    robustness/      multi-seed, shape, base-anchor, and time-of-day checks
+    extensions/      order-flow, liquidity, price, and the 2013 Michigan benchmark
+  figures/           figure and table generation from the artifacts
 assets/reference/    event-name taxonomy (YAML) and window labels
 artifacts/           reference CSV outputs underlying every number in the paper (with SHA256SUMS.txt)
 figures/             reference figures as used in the paper
@@ -63,9 +94,10 @@ papers/              fresh CSV outputs from your own stage runs (not tracked)
 ```
 
 `src/common/shared_base_settings.py` is a documented, repo-local slim version
-of the original project's settings module, and script path defaults were
-adjusted to this repository's layout. The runnable analysis lives in `scripts/`
-so the stages stay directly invocable; `src/` holds only the importable library.
+of the original project's settings module, and stage path defaults were
+adjusted to this repository's layout. The runnable analysis lives under
+`src/analysis/`; the entry point invokes each stage as a module, and `src/`
+holds the whole reproduction package split by role.
 All other code is identical to the research pipeline it was extracted from.
 
 ## Verifying the paper without computation
@@ -150,10 +182,10 @@ The stages, in the order `python reproduce.py run all` executes them:
 | `liquidity` | extensions | liquidity and activity battery against the surprise magnitude |
 | `michigan` | extensions | 2013 Michigan early-access benchmark on IVE prices |
 
-Each stage is an ordinary script under `scripts/` and can also be invoked
+Each stage is an ordinary module under `src/analysis/` and can also be invoked
 directly (run from the repository root with `PYTHONPATH=.`); `reproduce.py list`
 shows the exact invocation, and `reproduce.py run` prints it before executing. The
-scripts read the macro calendar and event-name mapping from their defaults in
+stages read the macro calendar and event-name mapping from their defaults in
 `data/` and `assets/reference/`, so only `--price-data` and `--panel` need to
 be passed explicitly.
 

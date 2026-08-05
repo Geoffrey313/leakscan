@@ -29,8 +29,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_ofi_audit import (DEFAULT_MACRO, DEFAULT_MAPPING, OOS_CUT,
                            load_events)  # reuse macro-event loader
 
-OFP = Path(__file__).resolve().parents[2] / "data" / "mnq_orderflow_2020_2026.parquet"
-ART = Path(__file__).resolve().parents[2] / "papers" / "paper2_leakage_audit" / "artifacts" / "channels"
+OFP = Path(__file__).resolve().parents[3] / "data" / "mnq_orderflow_2020_2026.parquet"
+ART = Path(__file__).resolve().parents[3] / "papers" / "paper2_leakage_audit" / "artifacts" / "channels"
 ART.mkdir(parents=True, exist_ok=True)
 
 SEED, DRAWS = 20260717, 1000

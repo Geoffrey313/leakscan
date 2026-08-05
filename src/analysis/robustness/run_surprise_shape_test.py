@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
-_PROBE = Path("scripts/audit/run_threshold_surprise_probe.py")
+_PROBE = Path("src/analysis/audit/run_threshold_surprise_probe.py")
 
 
 def _load_probe():

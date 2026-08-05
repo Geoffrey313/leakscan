@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-_PROBE_PATH = Path("scripts/audit/run_threshold_surprise_probe.py")
+_PROBE_PATH = Path("src/analysis/audit/run_threshold_surprise_probe.py")
 
 
 def _load_probe_module():

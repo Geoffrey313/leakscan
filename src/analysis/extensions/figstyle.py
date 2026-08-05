@@ -1,4 +1,4 @@
-# scripts/extensions/figstyle.py
+# src/analysis/extensions/figstyle.py
 """
 Shared figure house style for every extension/manuscript figure.
 

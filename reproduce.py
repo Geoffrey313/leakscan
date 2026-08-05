@@ -16,7 +16,7 @@ Everything in the paper is reproduced from here:
     python reproduce.py tables --name category
     python reproduce.py verify                   check reference artifacts against the SHA-256 manifest
 
-Stages invoke the scripts under scripts/ with the exact settings used for the
+Stages invoke the stages under src/analysis/ with the exact settings used for the
 paper; fresh outputs go to each script's --output directory (default: a new
 tree under output/ or papers/, never overwriting the reference artifacts in
 artifacts/). Run from the repository root.
@@ -53,56 +53,56 @@ DATA = ["--price-data", PRICES, "--panel", PANEL]
 STAGES = {
     "surprise-probe": (
         "audit",
-        "scripts/audit/run_threshold_surprise_probe.py",
+        "src/analysis/audit/run_threshold_surprise_probe.py",
         DATA + ["--macro", MACRO, "--mapping", MAPPING, "--draws", "50000"],
         "Aggregate surprise audit: information curve, max-stat null, onset rule",
     ),
     "category-probe": (
         "audit",
-        "scripts/audit/run_surprise_category_probe.py",
+        "src/analysis/audit/run_surprise_category_probe.py",
         DATA + ["--draws", "1000"],
         "Per-category audit with per-category positive controls and FDR",
     ),
     "descriptive-stats": (
         "audit",
-        "scripts/audit/run_descriptive_stats.py",
+        "src/analysis/audit/run_descriptive_stats.py",
         DATA,
         "Descriptive statistics of the surprise, signal, and reaction variables",
     ),
     "power-control": (
         "validation",
-        "scripts/validation/run_surprise_power_control.py",
+        "src/analysis/validation/run_surprise_power_control.py",
         DATA + ["--base-offset", "-180", "--draws", "1000",
                 "--betas", "0.0", "0.05", "0.075", "0.1", "0.15", "0.2"],
         "Positive control: injected-leakage detection-floor sweep",
     ),
     "plumbing": (
         "validation",
-        "scripts/validation/run_surprise_plumbing_check.py",
+        "src/analysis/validation/run_surprise_plumbing_check.py",
         DATA + ["--draws", "500"],
         "Validity: perfect-leakage and shuffled-label plumbing tests",
     ),
     "robustness": (
         "robustness",
-        "scripts/robustness/run_surprise_robustness.py",
-        DATA + ["--draws", "1000", "--seeds", "1", "2", "3", "4", "5"],
+        "src/analysis/robustness/run_surprise_robustness.py",
+        DATA + ["--draws", "1000", "--seeds", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100"],
         "Multi-seed power curve and Spearman-statistic null",
     ),
     "shape-test": (
         "robustness",
-        "scripts/robustness/run_surprise_shape_test.py",
+        "src/analysis/robustness/run_surprise_shape_test.py",
         DATA + ["--draws", "1000", "--ramp-beta", "0.3"],
         "Build-toward-release trend test with ramp positive control",
     ),
     "anchor-sweep": (
         "robustness",
-        "scripts/robustness/run_surprise_base_anchor_sweep.py",
+        "src/analysis/robustness/run_surprise_base_anchor_sweep.py",
         DATA + ["--draws", "1000"],
         "Base-anchor robustness sweep",
     ),
     "timeofday-placebo": (
         "robustness",
-        "scripts/robustness/run_threshold_timeofday_placebo.py",
+        "src/analysis/robustness/run_threshold_timeofday_placebo.py",
         [
             "--price-data", PRICES, "--price-column", "Close",
             "--panel", PANEL, "--event-windows", WINDOWS,
@@ -112,25 +112,25 @@ STAGES = {
     ),
     "sign-aligned": (
         "audit",
-        "scripts/audit/run_sign_aligned_aggregate.py",
+        "src/analysis/audit/run_sign_aligned_aggregate.py",
         DATA + ["--draws", "50000"],
         "Cross-fitted sign-aligned aggregate test (disjoint train/test signs)",
     ),
     "sign-aligned-power": (
         "validation",
-        "scripts/validation/run_sign_aligned_power.py",
-        DATA + ["--draws", "1000", "--seeds", "1", "2", "3", "4", "5"],
+        "src/analysis/validation/run_sign_aligned_power.py",
+        DATA + ["--draws", "1000", "--seeds", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "70", "71", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "96", "97", "98", "99", "100"],
         "Power certification of the sign-aligned aggregate test",
     ),
     "kappa-bound": (
         "robustness",
-        "scripts/robustness/run_kappa_bound.py",
+        "src/analysis/robustness/run_kappa_bound.py",
         DATA,
         "Surprise-reliability kappa lower bound and information-floor multiplier",
     ),
     "subperiod": (
         "robustness",
-        "scripts/robustness/run_surprise_subperiod.py",
+        "src/analysis/robustness/run_surprise_subperiod.py",
         DATA + [
             "--draws", "1000",
             "--periods", "full:*:*", "ex2020:2021-01-01:*", "y2020:*:2021-01-01",
@@ -139,7 +139,7 @@ STAGES = {
     ),
     "subperiod-spearman": (
         "robustness",
-        "scripts/robustness/run_surprise_subperiod.py",
+        "src/analysis/robustness/run_surprise_subperiod.py",
         DATA + [
             "--draws", "1000", "--statistic", "spearman",
             "--periods", "full:*:*", "ex2020:2021-01-01:*",
@@ -148,7 +148,7 @@ STAGES = {
     ),
     "subperiod-signaligned": (
         "robustness",
-        "scripts/robustness/run_surprise_subperiod.py",
+        "src/analysis/robustness/run_surprise_subperiod.py",
         DATA + [
             "--draws", "1000", "--sign-align",
             "--periods", "full:*:*", "ex2020:2021-01-01:*",
@@ -157,7 +157,7 @@ STAGES = {
     ),
     "subperiod-split": (
         "robustness",
-        "scripts/robustness/run_surprise_subperiod.py",
+        "src/analysis/robustness/run_surprise_subperiod.py",
         DATA + [
             "--draws", "1000",
             "--periods", "y2122:2021-01-01:2023-01-01", "y2325:2023-01-01:*",
@@ -167,7 +167,7 @@ STAGES = {
     ),
     "subperiod-disjoint-fwd": (
         "robustness",
-        "scripts/robustness/run_surprise_subperiod.py",
+        "src/analysis/robustness/run_surprise_subperiod.py",
         DATA + [
             "--draws", "1000", "--sign-align",
             "--sign-period", "2021-01-01:2023-01-01",
@@ -178,7 +178,7 @@ STAGES = {
     ),
     "subperiod-disjoint-rev": (
         "robustness",
-        "scripts/robustness/run_surprise_subperiod.py",
+        "src/analysis/robustness/run_surprise_subperiod.py",
         DATA + [
             "--draws", "1000", "--sign-align",
             "--sign-period", "2023-01-01:*",
@@ -189,7 +189,7 @@ STAGES = {
     ),
     "strata-year": (
         "robustness",
-        "scripts/audit/run_threshold_surprise_probe.py",
+        "src/analysis/audit/run_threshold_surprise_probe.py",
         DATA + [
             "--macro", MACRO, "--mapping", MAPPING, "--draws", "50000",
             "--strata", "category-year",
@@ -200,7 +200,7 @@ STAGES = {
     ),
     "strata-era": (
         "robustness",
-        "scripts/audit/run_threshold_surprise_probe.py",
+        "src/analysis/audit/run_threshold_surprise_probe.py",
         DATA + [
             "--macro", MACRO, "--mapping", MAPPING, "--draws", "50000",
             "--strata", "category-era",
@@ -211,7 +211,7 @@ STAGES = {
     ),
     "ex2020-category": (
         "robustness",
-        "scripts/audit/run_surprise_category_probe.py",
+        "src/analysis/audit/run_surprise_category_probe.py",
         DATA + [
             "--draws", "1000", "--start", "2021-01-01",
             "--output-dir",
@@ -221,7 +221,7 @@ STAGES = {
     ),
     "ex2020-anchor": (
         "robustness",
-        "scripts/robustness/run_surprise_base_anchor_sweep.py",
+        "src/analysis/robustness/run_surprise_base_anchor_sweep.py",
         DATA + [
             "--draws", "1000", "--start", "2021-01-01",
             "--output-dir",
@@ -231,25 +231,25 @@ STAGES = {
     ),
     "orderflow": (
         "extensions",
-        "scripts/extensions/run_ofi_audit.py",
+        "src/analysis/extensions/run_ofi_audit.py",
         [],
         "Order-flow channel: the audit on signed-volume imbalance instead of price",
     ),
     "liquidity": (
         "extensions",
-        "scripts/extensions/run_liquidity_audit.py",
+        "src/analysis/extensions/run_liquidity_audit.py",
         [],
         "Liquidity battery: volume and price-impact activity against the surprise",
     ),
     "michigan": (
         "extensions",
-        "scripts/extensions/run_michigan_2013.py",
+        "src/analysis/extensions/run_michigan_2013.py",
         [],
         "2013 Michigan early-access benchmark on IVE, run with the paper's detector",
     ),
     "price-oos": (
         "extensions",
-        "scripts/extensions/run_price_oos.py",
+        "src/analysis/extensions/run_price_oos.py",
         [],
         "Price channel on the extended 2020-2026 sample (the order-flow comparison)",
     ),
@@ -258,7 +258,7 @@ STAGES = {
 GROUPS = ["audit", "validation", "robustness", "extensions"]
 
 # ---------------------------------------------------------------------------
-# Figures: regenerated from artifacts/ via scripts/figures/run_paper_figures.py.
+# Figures: regenerated from artifacts/ via src/figures/run_paper_figures.py.
 # The module's paths are rebound to this repository's layout; fresh figures go
 # to output/figures so the reference figures in figures/ stay untouched.
 # ---------------------------------------------------------------------------
@@ -272,7 +272,7 @@ FIGURES = {
 }
 
 # Extension figures, regenerated from artifacts/ via
-# scripts/extensions/run_extension_figures.py (needs the orderflow, price-oos,
+# src/analysis/extensions/run_extension_figures.py (needs the orderflow, price-oos,
 # and michigan stages to have produced their artifacts).
 EXT_FIGURES = {
     "channels": "fig_channels",
@@ -397,7 +397,10 @@ def _run_stage(name: str, draws: str | None, quick: bool) -> int:
         draws = draws or "100"
         if "--seeds" in args:
             i = args.index("--seeds")
-            args = args[: i + 1] + ["1", "2"] + args[i + 6:]
+            j = i + 1
+            while j < len(args) and not args[j].startswith("--"):
+                j += 1
+            args = args[: i + 1] + ["1", "2"] + args[j:]
     if draws and "--draws" in args:
         args[args.index("--draws") + 1] = draws
     print(f"\n=== [{group}] {name}: {desc}")
@@ -423,7 +426,7 @@ def cmd_run(target: str, draws: str | None, quick: bool) -> None:
 
 def cmd_figures(name: str | None, no_tex: bool) -> None:
     sys.path.insert(0, str(ROOT))
-    from scripts.figures import run_paper_figures as m
+    from src.figures import run_paper_figures as m
 
     # Rebind the module's paths to this repository's layout.
     m.SURPRISE = ROOT / "artifacts" / "threshold_surprise_probe"
@@ -443,7 +446,7 @@ def cmd_figures(name: str | None, no_tex: bool) -> None:
             getattr(m, FIGURES[n])()
         elif n in EXT_FIGURES:
             if ext is None:
-                from scripts.extensions import run_extension_figures as ext
+                from src.analysis.extensions import run_extension_figures as ext
                 ext.figstyle.apply()
                 if no_tex:
                     import matplotlib.pyplot as plt
