@@ -26,9 +26,9 @@ announcement, its surprise relative to consensus, reflected in index-futures
 prices before the official release, above a strength the test can certify?
 
 The alternative is formalised as two implications tested against a common null.
-Under the null the pre-release information curve `I(t) = |corr(S(t), Y)|` — the
+Under the null the pre-release information curve `I(t) = |corr(S(t), Y)|`, the
 absolute correlation between the pre-release signal at offset `t` and the surprise
-`Y` — is flat at zero at every offset.
+`Y`, is flat at zero at every offset.
 
 - **H1 (level).** There is a contiguous band of offsets over which `I(t)` is
   positive, with an onset defined as the earliest offset beginning a run of at

@@ -15,6 +15,7 @@ review/
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 *.egg-info/
 .venv/
 venv/
@@ -34,3 +35,8 @@ venv/
 *.log
 *.out
 *.synctex.gz
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+*.spl
