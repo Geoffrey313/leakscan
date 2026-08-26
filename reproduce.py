@@ -76,6 +76,26 @@ STAGES = {
                 "--betas", "0.0", "0.05", "0.075", "0.1", "0.15", "0.2"],
         "Positive control: injected-leakage detection-floor sweep",
     ),
+    "onset-grid": (
+        "validation",
+        "src/analysis/validation/run_onset_certification_grid.py",
+        DATA + ["--base-offset", "-180", "--draws", "1000",
+                "--seeds", *[str(s) for s in range(1, 101)],
+                "--onsets", "-120", "-60", "-30", "-15",
+                "--betas", "0.0", "0.075", "0.10", "0.125", "0.15", "0.20",
+                "--forms", "level"],
+        "Positive control: detection floor by injected strength and planted onset",
+    ),
+    "onset-grid-ramp": (
+        "validation",
+        "src/analysis/validation/run_onset_certification_grid.py",
+        DATA + ["--base-offset", "-180", "--draws", "1000",
+                "--seeds", *[str(s) for s in range(1, 101)],
+                "--onsets", "-120", "-60", "-30", "-15",
+                "--betas", "0.0", "0.075", "0.10", "0.125", "0.15", "0.20",
+                "--forms", "ramp", "--output-prefix", "surprise_power_onset_grid_ramp"],
+        "Positive control: the same grid for a leak that builds toward the release",
+    ),
     "plumbing": (
         "validation",
         "src/analysis/validation/run_surprise_plumbing_check.py",
@@ -310,6 +330,14 @@ TABLES = {
     "power": (
         "artifacts/threshold_surprise_probe/surprise_power_multiseed.csv",
         "Multi-seed detection grid (the certified floor)",
+    ),
+    "power-onset": (
+        "artifacts/threshold_surprise_probe/surprise_power_onset_grid.csv",
+        "Detection grid by injected strength and planted onset (the floor's scope)",
+    ),
+    "power-onset-ramp": (
+        "artifacts/threshold_surprise_probe/surprise_power_onset_grid_ramp.csv",
+        "The same grid for a build-toward-release footprint",
     ),
     "category": (
         "artifacts/threshold_surprise_probe/surprise_category_probe.csv",

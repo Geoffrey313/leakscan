@@ -17,6 +17,12 @@ import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
 
+from src.analysis.validation.injection_certification import (
+    absolute_correlation_curve as _abscorr_curve,
+    first_cluster_onset as _tau,
+    within_group_permutation as _within_perm,
+)
+
 _PROBE = Path("src/analysis/audit/run_threshold_surprise_probe.py")
 
 
@@ -25,34 +31,6 @@ def _load_probe():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
-
-
-def _abscorr_curve(S, y):
-    out = np.full(S.shape[1], np.nan)
-    for j in range(S.shape[1]):
-        c = S[:, j]
-        m = np.isfinite(c) & np.isfinite(y)
-        if m.sum() < 3:
-            continue
-        x, yy = c[m], y[m]
-        if np.std(x) <= 0 or np.std(yy) <= 0:
-            continue
-        out[j] = abs(np.corrcoef(x, yy)[0, 1])
-    return out
-
-
-def _within_perm(y, groups, rng):
-    p = y.copy()
-    for idx in groups:
-        p[idx] = rng.permutation(y[idx])
-    return p
-
-
-def _tau(sig, offsets, k=2):
-    for i in range(len(offsets)):
-        if i + k <= len(offsets) and np.all(sig[i : i + k]):
-            return offsets[i]
-    return None
 
 
 def main():
