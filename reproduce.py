@@ -66,7 +66,7 @@ STAGES = {
     "descriptive-stats": (
         "audit",
         "src/analysis/audit/run_descriptive_stats.py",
-        DATA,
+        DATA + ["--output-dir", "artifacts/threshold_surprise_probe"],
         "Descriptive statistics of the surprise, signal, and reaction variables",
     ),
     "power-control": (
@@ -521,8 +521,12 @@ def _sha256(path: Path) -> str:
 
 
 def _reference_artifacts() -> list[Path]:
-    """Every reference CSV under artifacts/, the outputs the paper's numbers cite."""
-    return sorted((ROOT / "artifacts").rglob("*.csv"))
+    """Reference CSV and JSON artifacts under artifacts/, the outputs the paper cites."""
+    return sorted(
+        p
+        for p in (ROOT / "artifacts").rglob("*")
+        if p.is_file() and p.suffix in {".csv", ".json"}
+    )
 
 
 def cmd_verify(update: bool) -> None:

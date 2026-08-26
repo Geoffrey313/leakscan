@@ -2,10 +2,10 @@
 """
 Role: paper 2 -- descriptive statistics for the variables that enter the test.
 
-Publishes the distribution (N, mean, standard deviation, P25, median, P75) of
+Publishes the distribution (N, mean, standard deviation, P25, median, P75, min, max) of
 every variable the test uses, computed on the same joined analysis sample, so
 the appendix descriptive table is generated from the code rather than typed by
-hand. Minimum and maximum are deliberately omitted.
+hand.
 
 Variables (one row each):
   Y_surprise   standardised surprise Y_i (the primary target), pooled over the
@@ -58,6 +58,8 @@ def _summary(name: str, values: np.ndarray) -> dict[str, object]:
         "p25": float(np.percentile(v, 25)),
         "median": float(np.median(v)),
         "p75": float(np.percentile(v, 75)),
+        "min": float(np.min(v)),
+        "max": float(np.max(v)),
     }
 
 
