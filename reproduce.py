@@ -252,13 +252,15 @@ STAGES = {
     "orderflow": (
         "extensions",
         "src/analysis/extensions/run_ofi_audit.py",
-        [],
+        ["--draws", "1000", "--power-draws", "400",
+         "--seeds", *[str(s) for s in range(1, 21)]],
         "Order-flow channel: the audit on signed-volume imbalance instead of price",
     ),
     "liquidity": (
         "extensions",
         "src/analysis/extensions/run_liquidity_audit.py",
-        [],
+        ["--draws", "1000", "--power-draws", "400",
+         "--seeds", *[str(s) for s in range(1, 21)]],
         "Liquidity battery: volume and price-impact activity against the surprise",
     ),
     "michigan": (
@@ -410,6 +412,14 @@ TABLES = {
     "liquidity": (
         "artifacts/channels/liquidity_curves.csv",
         "Liquidity battery curves (log-volume, dollar volume, price-impact)",
+    ),
+    "orderflow-power": (
+        "artifacts/channels/ofi_power_multiseed.csv",
+        "Order-flow multi-seed power grid",
+    ),
+    "liquidity-power": (
+        "artifacts/channels/liquidity_power_multiseed.csv",
+        "Liquidity multi-seed power grid",
     ),
     "michigan": (
         "artifacts/benchmark/michigan_2013_curve.csv",

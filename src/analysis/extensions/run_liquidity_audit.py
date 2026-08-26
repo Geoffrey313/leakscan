@@ -19,7 +19,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+from itertools import product
+from multiprocessing import Pool
 from pathlib import Path
 
 import numpy as np
@@ -27,10 +30,10 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_ofi_audit import (DEFAULT_MACRO, DEFAULT_MAPPING, OOS_CUT,
-                           load_events)  # reuse macro-event loader
+                           fast_audit, load_events)  # reuse macro-event loader
 
 OFP = Path(__file__).resolve().parents[3] / "data" / "mnq_orderflow_2020_2026.parquet"
-ART = Path(__file__).resolve().parents[3] / "papers" / "paper2_leakage_audit" / "artifacts" / "channels"
+ART = Path(__file__).resolve().parents[3] / "artifacts" / "channels"
 ART.mkdir(parents=True, exist_ok=True)
 
 SEED, DRAWS = 20260717, 1000
@@ -117,10 +120,95 @@ def power_floor(L, absY, cats, seed):
     return None
 
 
+_POWER_SAMPLE: dict[str, object] = {}
+
+
+def _power_worker(task: tuple[str, str, float, int]) -> dict[str, object]:
+    signal, sample, beta, seed = task
+    cell = _POWER_SAMPLE["samples"][(signal, sample)]
+    L = cell["L"]
+    absY = cell["absY"]
+    cats = cell["cats"]
+    mask = np.array([o >= _POWER_SAMPLE["inject_onset"] for o in OFFSETS])
+    Li = L.copy()
+    Li[:, mask] = L[:, mask] + beta * absY[:, None]
+    r = fast_audit(Li, absY, cats, OFFSETS, _POWER_SAMPLE["draws"], seed, f"{signal} {sample} b={beta}")
+    return {
+        "signal": signal,
+        "sample": sample,
+        "beta": beta,
+        "seed": seed,
+        "detected": r["detected"],
+        "tau_hat": "none" if r["tau_hat"] is None else r["tau_hat"],
+        "min_q": r["min_q"],
+        "obs_max": r["obs_max"],
+        "null_p95": r["null_p95"],
+        "n": len(absY),
+    }
+
+
+def multi_seed_power(
+    samples: dict[tuple[str, str], dict[str, object]],
+    betas: list[float],
+    seeds: list[int],
+    draws: int,
+    workers: int,
+    inject_onset: int = -30,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Certify liquidity floors across seeds for each signal and sample."""
+    _POWER_SAMPLE.clear()
+    _POWER_SAMPLE.update(samples=samples, draws=draws, inject_onset=inject_onset)
+    tasks = [
+        (signal, sample, beta, seed)
+        for signal, sample in samples
+        for beta, seed in product(betas, seeds)
+    ]
+    if workers > 1:
+        with Pool(workers) as pool:
+            rows = pool.map(_power_worker, tasks, chunksize=1)
+    else:
+        rows = [_power_worker(task) for task in tasks]
+    detail = pd.DataFrame(rows).sort_values(
+        ["signal", "sample", "beta", "seed"], kind="stable"
+    )
+    summary_rows = []
+    for (signal, sample, beta), cell in detail.groupby(
+        ["signal", "sample", "beta"], sort=True
+    ):
+        detected = cell["detected"].sum()
+        taus = sorted(cell.loc[cell["detected"], "tau_hat"].tolist())
+        summary_rows.append(
+            {
+                "signal": signal,
+                "sample": sample,
+                "beta": beta,
+                "induced_correlation": beta / np.sqrt(1.0 + beta ** 2),
+                "detection_rate": detected / len(cell),
+                "n_detected": int(detected),
+                "n_seeds": int(len(cell)),
+                "n": int(cell["n"].iloc[0]),
+                "modal_tau_hat": (
+                    "none" if not taus else min(set(taus), key=lambda t: (-taus.count(t), t))
+                ),
+                "min_q_median": float(cell["min_q"].median()),
+                "min_q_min": float(cell["min_q"].min()),
+                "min_q_max": float(cell["min_q"].max()),
+            }
+        )
+    return pd.DataFrame(summary_rows), detail
+
+
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser()
     p.add_argument("--macro", type=Path, default=DEFAULT_MACRO)
     p.add_argument("--mapping", type=Path, default=DEFAULT_MAPPING)
+    p.add_argument("--draws", type=int, default=DRAWS)
+    p.add_argument("--power-draws", type=int, default=400)
+    p.add_argument("--seeds", type=int, nargs="+", default=list(range(1, 21)))
+    p.add_argument("--betas", type=float, nargs="+", default=[0.0, 0.10, 0.20, 0.30, 0.50])
+    p.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1))
+    p.add_argument("--power-only", action="store_true",
+                   help="only write the multi-seed injected-power grid")
     return p.parse_args()
 
 
@@ -147,7 +235,29 @@ def main() -> None:
         "oos_2025_06_plus": (ev["dt"] > OOS_CUT).to_numpy(),
     }
 
+    if args.power_only:
+        power_samples: dict[tuple[str, str], dict[str, object]] = {}
+        for name in ["logvol_z", "amihud_z", "lambda_z"]:
+            L = event_matrix(sigs[name], ev["dt"])
+            for slice_name, m in slice_masks.items():
+                if m.sum() < 50:
+                    continue
+                power_samples[(name, slice_name)] = {
+                    "L": L[m],
+                    "absY": absY[m],
+                    "cats": cats[m],
+                }
+        power_summary, power_detail = multi_seed_power(
+            power_samples, args.betas, args.seeds, args.power_draws, args.workers
+        )
+        power_summary.to_csv(ART / "liquidity_power_multiseed.csv", index=False)
+        power_detail.to_csv(ART / "liquidity_power_multiseed_detail.csv", index=False)
+        print("\n  multi-seed liquidity power:")
+        print(power_summary.to_string(index=False))
+        return
+
     results = {}
+    power_samples: dict[tuple[str, str], dict[str, object]] = {}
     for name in ["logvol_z", "amihud_z", "lambda_z"]:
         s = sigs[name]
         L = event_matrix(s, ev["dt"])
@@ -155,9 +265,14 @@ def main() -> None:
         for slice_name, m in slice_masks.items():
             if m.sum() < 50:
                 continue
-            t1 = t1_placebo(s, ev.loc[m, "dt"], DRAWS, SEED)
-            t2 = t2_absY(L[m], absY[m], cats[m], DRAWS, SEED)
+            t1 = t1_placebo(s, ev.loc[m, "dt"], args.draws, SEED)
+            t2 = t2_absY(L[m], absY[m], cats[m], args.draws, SEED)
             floor = power_floor(L[m], absY[m], cats[m], SEED)
+            power_samples[(name, slice_name)] = {
+                "L": L[m],
+                "absY": absY[m],
+                "cats": cats[m],
+            }
             results[name][slice_name] = {
                 "n": int(m.sum()),
                 "T1_excess_vs_placebo": t1,
@@ -170,12 +285,19 @@ def main() -> None:
                   f"detected={t2['detected']} | T3 floor={floor}")
 
     json.dump({"n_events": len(ev), "results": results}, open(ART / "liquidity_summary.json", "w"), indent=2)
+    power_summary, power_detail = multi_seed_power(
+        power_samples, args.betas, args.seeds, args.power_draws, args.workers
+    )
+    power_summary.to_csv(ART / "liquidity_power_multiseed.csv", index=False)
+    power_detail.to_csv(ART / "liquidity_power_multiseed_detail.csv", index=False)
     curves = {"offset": OFFSETS}
     for signal, signal_results in results.items():
         for slice_name, slice_result in signal_results.items():
             curves[f"{signal}_{slice_name}_T1"] = slice_result["T1_excess_vs_placebo"]["curve"]
             curves[f"{signal}_{slice_name}_T2"] = slice_result["T2_absY_corr"]["curve"]
     pd.DataFrame(curves).to_csv(ART / "liquidity_curves.csv", index=False)
+    print("\n  multi-seed liquidity power:")
+    print(power_summary.to_string(index=False))
 
 
 if __name__ == "__main__":
