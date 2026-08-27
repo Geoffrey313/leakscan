@@ -24,7 +24,7 @@ import pandas as pd
 
 DEFAULT_PANEL = Path("results/NASDAQ-F15-L180/processed_data/subcategory_zscore_panel.csv")
 DEFAULT_WINDOWS = Path("results/NASDAQ-F15-L180/metadata/event_windows.csv")
-DEFAULT_OUTPUT = Path("papers/paper2_leakage_audit/artifacts/threshold_probe")
+DEFAULT_OUTPUT = Path("output/reproduce/threshold_probe")
 DEFAULT_FIGURES = Path("papers/paper2_leakage_audit/figures")
 HIGH_SUPPORT_MIN_N = 50
 

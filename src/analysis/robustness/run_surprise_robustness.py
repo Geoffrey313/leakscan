@@ -44,7 +44,7 @@ def main():
     ap.add_argument("--betas", type=float, nargs="+",
                     default=[0.0, 0.075, 0.10, 0.125, 0.15, 0.20])
     ap.add_argument("--output-dir", type=Path,
-                    default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"))
+                    default=Path("output/reproduce/threshold_surprise_probe"))
     args = ap.parse_args()
 
     probe = _load_probe()

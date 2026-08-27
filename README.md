@@ -57,17 +57,16 @@ python reproduce.py run all         # full pipeline at the paper's settings
 (`python reproduce.py run power-control`) or by group
 (`python reproduce.py run robustness`); a single figure or table is selected with
 `--name`. Fresh outputs never overwrite the reference artifacts: stage scripts
-write their CSVs to the untracked `papers/paper2_leakage_audit/artifacts/`
-path (the same relative path they use in the research tree they were extracted
-from), and fresh figures go to `output/figures/`. Compare a fresh run against
-`artifacts/` to verify reproduction.
+write their CSVs to the untracked `output/reproduce/` tree, and fresh figures go
+to `output/figures/`. Use `python reproduce.py run <stage> --compare-reference`
+for mapped stages to compare scratch outputs against `artifacts/`.
 
 The tracked `artifacts/` and `figures/` are a deliberate choice. A pure
 reproduction repository would ship only code and regenerate every result, but
 here the archived outputs serve as the hashed reference that makes two things
 possible: reading every paper number without running the pipeline, and the
-`python reproduce.py verify` check that recomputes each artifact and compares its
-SHA-256 against the committed manifest. Fresh runs never touch these files, so
+`python reproduce.py verify` check that recomputes each artifact's SHA-256 and
+compares it against the committed manifest. Fresh runs never touch these files, so
 they remain a fixed baseline rather than mutable state; the code is still the
 sole source of every value.
 
@@ -148,6 +147,13 @@ It exits non-zero and names any file that mismatches, is missing, or is not yet
 listed. The manifest is standard `sha256sum` format, so `sha256sum -c
 artifacts/SHA256SUMS.txt` from the repository root works too. After extending the
 pipeline, refresh it with `python reproduce.py verify --update`.
+
+For stages with a reference-output mapping, a scratch rerun can be checked without
+mutating `artifacts/`:
+
+```bash
+python reproduce.py run descriptive-stats --compare-reference
+```
 
 ## Running the pipeline
 

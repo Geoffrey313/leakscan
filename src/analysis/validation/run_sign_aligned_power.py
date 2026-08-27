@@ -28,7 +28,7 @@ Procedure, per direction (train half -> test half):
 By Lemma 1 of the manuscript, a strength beta induces a correlation of
 beta / sqrt(1 + beta^2), so the grid reads directly on the correlation scale.
 
-Outputs -> papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/
+Outputs -> output/reproduce/threshold_surprise_probe/
   sign_aligned_power.csv         one row per direction and strength
   sign_aligned_power_detail.csv  one row per direction, strength, and seed
 """
@@ -93,7 +93,7 @@ def main() -> None:
                     default=[0.0, 0.075, 0.10, 0.125, 0.15, 0.175, 0.20])
     ap.add_argument(
         "--output-dir", type=Path,
-        default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"),
+        default=Path("output/reproduce/threshold_surprise_probe"),
     )
     args = ap.parse_args()
 

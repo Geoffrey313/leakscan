@@ -61,7 +61,7 @@ def main():
     ap.add_argument("--draws", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--output-dir", type=Path,
-                    default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"))
+                    default=Path("output/reproduce/threshold_surprise_probe"))
     args = ap.parse_args()
 
     probe = _load_probe()

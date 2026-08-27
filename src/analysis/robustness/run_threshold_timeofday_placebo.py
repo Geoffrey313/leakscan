@@ -16,7 +16,7 @@ import pandas as pd
 
 DEFAULT_PANEL = Path("results/NASDAQ-F15-L180/processed_data/subcategory_zscore_panel.csv")
 DEFAULT_WINDOWS = Path("results/NASDAQ-F15-L180/metadata/event_windows.csv")
-DEFAULT_OUTPUT = Path("papers/paper2_leakage_audit/artifacts/threshold_timeofday_placebo")
+DEFAULT_OUTPUT = Path("output/reproduce/threshold_timeofday_placebo")
 
 
 def _load_prices(path: Path, price_column: str) -> pd.DataFrame:

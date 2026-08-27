@@ -91,7 +91,7 @@ def main():
     ap.add_argument("--ramp-onset", type=int, default=-120)
     ap.add_argument("--ramp-beta", type=float, default=0.15)
     ap.add_argument("--output-dir", type=Path,
-                    default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"))
+                    default=Path("output/reproduce/threshold_surprise_probe"))
     args = ap.parse_args()
 
     probe = _load_probe()

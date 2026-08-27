@@ -110,7 +110,7 @@ def main() -> None:
         type=Path,
         default=Path("results/NASDAQ-F15-L180-2020/processed_data/subcategory_zscore_panel.csv"),
     )
-    parser.add_argument("--output-dir", type=Path, default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"))
+    parser.add_argument("--output-dir", type=Path, default=Path("output/reproduce/threshold_surprise_probe"))
     parser.add_argument("--draws", type=int, default=500)
     parser.add_argument("--seed", type=int, default=20260708)
     parser.add_argument("--perfect-onset", type=int, default=-30)

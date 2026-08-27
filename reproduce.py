@@ -9,6 +9,7 @@ Everything in the paper is reproduced from here:
     python reproduce.py run all                  run the full pipeline (paper settings)
     python reproduce.py run audit                run one group (audit | validation | robustness)
     python reproduce.py run power-control        run one stage
+    python reproduce.py run descriptive-stats --compare-reference
     python reproduce.py run all --quick          reduced draws, for a fast end-to-end check
     python reproduce.py figures                  regenerate the audit figures from artifacts/
     python reproduce.py figures --name power-curve
@@ -17,15 +18,16 @@ Everything in the paper is reproduced from here:
     python reproduce.py verify                   check reference artifacts against the SHA-256 manifest
 
 Stages invoke the stages under src/analysis/ with the exact settings used for the
-paper; fresh outputs go to each script's --output directory (default: a new
-tree under output/ or papers/, never overwriting the reference artifacts in
-artifacts/). Run from the repository root.
+paper; fresh outputs go to each script's --output directory under
+output/reproduce/, never overwriting the reference artifacts in artifacts/. Run
+from the repository root.
 
 Determinism is enforced by a committed SHA-256 manifest of the reference
 artifacts (artifacts/SHA256SUMS.txt): every number in the paper hashes to a
 fixed digest, and `verify` fails if any reference artifact has drifted. After a
-fresh `run`, compare the new outputs under output/ or papers/ against artifacts/
-to confirm the pipeline still reproduces them.
+fresh `run`, use `--compare-reference` on mapped stages to compare the new
+outputs under output/reproduce/ against artifacts/ and confirm the pipeline still
+reproduces them.
 """
 
 import argparse
@@ -66,7 +68,7 @@ STAGES = {
     "descriptive-stats": (
         "audit",
         "src/analysis/audit/run_descriptive_stats.py",
-        DATA + ["--output-dir", "artifacts/threshold_surprise_probe"],
+        DATA + ["--output-dir", "output/reproduce/threshold_surprise_probe"],
         "Descriptive statistics of the surprise, signal, and reaction variables",
     ),
     "power-control": (
@@ -214,7 +216,7 @@ STAGES = {
             "--macro", MACRO, "--mapping", MAPPING, "--draws", "50000",
             "--strata", "category-year",
             "--output-dir",
-            "artifacts/threshold_surprise_probe/strata_year",
+            "output/reproduce/threshold_surprise_probe/strata_year",
         ],
         "Stratified null: aggregate omnibus/cluster under category-by-year permutations",
     ),
@@ -225,7 +227,7 @@ STAGES = {
             "--macro", MACRO, "--mapping", MAPPING, "--draws", "50000",
             "--strata", "category-era",
             "--output-dir",
-            "artifacts/threshold_surprise_probe/strata_era",
+            "output/reproduce/threshold_surprise_probe/strata_era",
         ],
         "Stratified null: aggregate omnibus/cluster under category-by-era permutations",
     ),
@@ -235,7 +237,7 @@ STAGES = {
         DATA + [
             "--draws", "1000", "--start", "2021-01-01",
             "--output-dir",
-            "artifacts/threshold_surprise_probe/ex2020_category",
+            "output/reproduce/threshold_surprise_probe/ex2020_category",
         ],
         "Battery: per-category probe ex-2020 with FDR",
     ),
@@ -245,7 +247,7 @@ STAGES = {
         DATA + [
             "--draws", "1000", "--start", "2021-01-01",
             "--output-dir",
-            "artifacts/threshold_surprise_probe/ex2020_anchor",
+            "output/reproduce/threshold_surprise_probe/ex2020_anchor",
         ],
         "Battery: base-anchor sweep ex-2020",
     ),
@@ -427,6 +429,29 @@ TABLES = {
     ),
 }
 
+STAGE_REFERENCE_DIRS = {
+    "descriptive-stats": (
+        "artifacts/threshold_surprise_probe/descriptive_stats.csv",
+        "output/reproduce/threshold_surprise_probe/descriptive_stats.csv",
+    ),
+    "strata-year": (
+        "artifacts/threshold_surprise_probe/strata_year",
+        "output/reproduce/threshold_surprise_probe/strata_year",
+    ),
+    "strata-era": (
+        "artifacts/threshold_surprise_probe/strata_era",
+        "output/reproduce/threshold_surprise_probe/strata_era",
+    ),
+    "ex2020-category": (
+        "artifacts/threshold_surprise_probe/ex2020_category",
+        "output/reproduce/threshold_surprise_probe/ex2020_category",
+    ),
+    "ex2020-anchor": (
+        "artifacts/threshold_surprise_probe/ex2020_anchor",
+        "output/reproduce/threshold_surprise_probe/ex2020_anchor",
+    ),
+}
+
 
 def _run_stage(name: str, draws: str | None, quick: bool) -> int:
     group, script, args, desc = STAGES[name]
@@ -447,7 +472,51 @@ def _run_stage(name: str, draws: str | None, quick: bool) -> int:
     return subprocess.call([sys.executable, script] + args, cwd=ROOT, env=env)
 
 
-def cmd_run(target: str, draws: str | None, quick: bool) -> None:
+def _read_manifest() -> dict[str, str]:
+    manifest_path = ROOT / MANIFEST
+    if not manifest_path.exists():
+        sys.exit(f"no manifest at {MANIFEST}; create it with: "
+                 f"python reproduce.py verify --update")
+    expected: dict[str, str] = {}
+    for line in manifest_path.read_text().splitlines():
+        if line.strip():
+            digest, rel = line.split(maxsplit=1)
+            expected[rel.strip()] = digest
+    return expected
+
+
+def _compare_stage_outputs(name: str, expected: dict[str, str]) -> None:
+    if name not in STAGE_REFERENCE_DIRS:
+        print(f"compare-reference: no reference-output mapping for {name}; skipped")
+        return
+    ref_dir, scratch_dir = STAGE_REFERENCE_DIRS[name]
+    prefix = ref_dir.rstrip("/") + "/"
+    refs = sorted(rel for rel in expected if rel.startswith(prefix))
+    if ref_dir in expected:
+        refs.append(ref_dir)
+    if not refs:
+        sys.exit(f"compare-reference: no manifest entries under {ref_dir}")
+
+    mismatched: list[str] = []
+    missing: list[str] = []
+    for rel in refs:
+        scratch_rel = scratch_dir.rstrip("/") + rel[len(ref_dir):]
+        scratch_path = ROOT / scratch_rel
+        if not scratch_path.exists():
+            missing.append(scratch_rel)
+        elif _sha256(scratch_path) != expected[rel]:
+            mismatched.append(scratch_rel)
+
+    if missing or mismatched:
+        for rel in missing:
+            print(f"COMPARE MISSING  {rel}")
+        for rel in mismatched:
+            print(f"COMPARE MISMATCH {rel}")
+        sys.exit(f"compare-reference FAILED for {name}")
+    print(f"compare-reference: {name} matched {len(refs)} reference artifact(s)")
+
+
+def cmd_run(target: str, draws: str | None, quick: bool, compare_reference: bool) -> None:
     if target == "all":
         names = list(STAGES)
     elif target in GROUPS:
@@ -459,6 +528,10 @@ def cmd_run(target: str, draws: str | None, quick: bool) -> None:
     failed = [n for n in names if _run_stage(n, draws, quick) != 0]
     if failed:
         sys.exit(f"\nFAILED: {', '.join(failed)}")
+    if compare_reference:
+        expected = _read_manifest()
+        for n in names:
+            _compare_stage_outputs(n, expected)
     print(f"\nAll {len(names)} stage(s) completed.")
 
 
@@ -530,21 +603,14 @@ def _reference_artifacts() -> list[Path]:
 
 
 def cmd_verify(update: bool) -> None:
-    manifest_path = ROOT / MANIFEST
     files = _reference_artifacts()
     if update:
+        manifest_path = ROOT / MANIFEST
         lines = [f"{_sha256(p)}  {p.relative_to(ROOT).as_posix()}" for p in files]
         manifest_path.write_text("\n".join(lines) + "\n")
         print(f"Wrote {len(lines)} checksums to {MANIFEST}")
         return
-    if not manifest_path.exists():
-        sys.exit(f"no manifest at {MANIFEST}; create it with: "
-                 f"python reproduce.py verify --update")
-    expected: dict[str, str] = {}
-    for line in manifest_path.read_text().splitlines():
-        if line.strip():
-            digest, rel = line.split(maxsplit=1)
-            expected[rel.strip()] = digest
+    expected = _read_manifest()
     present = {p.relative_to(ROOT).as_posix() for p in files}
     ok = mismatched = missing = 0
     for rel, digest in sorted(expected.items()):
@@ -595,6 +661,8 @@ def main() -> None:
     p_run.add_argument("--draws", help="override the permutation draw count")
     p_run.add_argument("--quick", action="store_true",
                        help="fast end-to-end check (reduced draws and seeds)")
+    p_run.add_argument("--compare-reference", action="store_true",
+                       help="after the run, compare mapped scratch outputs against artifacts/")
     p_fig = sub.add_parser("figures", help="regenerate audit figures from artifacts/")
     p_fig.add_argument("--name", help="regenerate a single figure")
     p_fig.add_argument("--no-tex", action="store_true",
@@ -608,7 +676,7 @@ def main() -> None:
     if a.command == "list":
         cmd_list()
     elif a.command == "run":
-        cmd_run(a.target, a.draws, a.quick)
+        cmd_run(a.target, a.draws, a.quick, a.compare_reference)
     elif a.command == "figures":
         cmd_figures(a.name, a.no_tex)
     elif a.command == "tables":

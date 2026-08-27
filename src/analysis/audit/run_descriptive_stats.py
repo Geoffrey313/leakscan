@@ -22,7 +22,7 @@ The order-flow and liquidity channels of Section 7 draw on a separate
 signed-volume feed that is not part of this price-only reproduction sample, so
 they are outside this table.
 
-Outputs -> papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/descriptive_stats.csv
+Outputs -> output/reproduce/threshold_surprise_probe/descriptive_stats.csv
 """
 
 from pathlib import Path
@@ -73,7 +73,7 @@ def main() -> None:
     ap.add_argument("--reaction-post", type=int, default=15)
     ap.add_argument(
         "--output-dir", type=Path,
-        default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"),
+        default=Path("output/reproduce/threshold_surprise_probe"),
     )
     args = ap.parse_args()
 

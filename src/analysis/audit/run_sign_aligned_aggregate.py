@@ -23,7 +23,7 @@ Validity: on the test half the per-category signs are fixed constants, so
 permuting the target within category commutes with the alignment, and the
 finite-sample familywise guarantee of the main test carries over unchanged.
 
-Outputs -> papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/
+Outputs -> output/reproduce/threshold_surprise_probe/
   sign_aligned_aggregate.csv        (one row per direction: verdict summary)
   sign_aligned_signs.csv            (per category x direction: train sign, corr, n)
   sign_aligned_curves.csv           (per direction: offset, I(t), q)
@@ -86,7 +86,7 @@ def main() -> None:
     ap.add_argument("--reaction-post", type=int, default=15)
     ap.add_argument(
         "--output-dir", type=Path,
-        default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"),
+        default=Path("output/reproduce/threshold_surprise_probe"),
     )
     args = ap.parse_args()
 

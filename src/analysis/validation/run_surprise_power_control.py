@@ -72,7 +72,7 @@ def main() -> None:
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"),
+        default=Path("output/reproduce/threshold_surprise_probe"),
     )
     args = parser.parse_args()
 

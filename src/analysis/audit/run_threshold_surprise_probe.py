@@ -33,7 +33,7 @@ from src.data.data_cleaner import load_mapping
 DEFAULT_MACRO = Path("data/macro_event_from_2000.csv")
 DEFAULT_MAPPING = Path("assets/reference/event_name_mapping.yaml")
 DEFAULT_PANEL = Path("results/NASDAQ-F15-L180/processed_data/subcategory_zscore_panel.csv")
-DEFAULT_OUTPUT = Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe")
+DEFAULT_OUTPUT = Path("output/reproduce/threshold_surprise_probe")
 
 _SUFFIX = {"K": 1e3, "M": 1e6, "B": 1e9, "T": 1e12}
 

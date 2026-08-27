@@ -13,7 +13,7 @@ The post-release reaction correlation therefore gives a data-identified LOWER
 bound on kappa, and hence an UPPER bound 0.12/sqrt(kappa_LB) on the latent
 information floor implied by the certified observable floor of 0.12.
 
-Outputs: papers/paper2_leakage_audit/artifacts/threshold_surprise_probe/kappa_bound.csv
+Outputs: output/reproduce/threshold_surprise_probe/kappa_bound.csv
 """
 
 from pathlib import Path
@@ -53,7 +53,7 @@ def main() -> None:
     )
     ap.add_argument(
         "--output-dir", type=Path,
-        default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"),
+        default=Path("output/reproduce/threshold_surprise_probe"),
     )
     args = ap.parse_args()
 

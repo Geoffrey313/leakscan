@@ -70,7 +70,7 @@ def main():
     ap.add_argument("--plant-offset", type=int, default=-30)
     ap.add_argument("--plant-noise", type=float, default=0.3)
     ap.add_argument("--output-dir", type=Path,
-                    default=Path("papers/paper2_leakage_audit/artifacts/threshold_surprise_probe"))
+                    default=Path("output/reproduce/threshold_surprise_probe"))
     args = ap.parse_args()
 
     probe = _load_probe()
