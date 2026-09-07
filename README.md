@@ -4,7 +4,7 @@ Code, data, artifacts, and figures for the paper:
 
 > **No News Before the News**
 > A power-validated test of information leakage around macroeconomic releases.
-> Author: Anonymous (double-blind review).
+> Authors: Geoffrey Ducournau, Yibo Wang, and Jinliang Li.
 
 The paper asks whether the content of scheduled macroeconomic announcements is
 reflected in index-futures prices before the official release. The answer, on
@@ -16,7 +16,7 @@ own power by recovering synthetic leakage planted in the real data.
 Everything needed to reproduce the paper is in this repository: the analysis
 code, the input data, the archived artifacts underlying every reported number,
 and the figures. The manuscript itself is not distributed here. The input data
-were provided by the data provider and are released publicly with the provider's permission
+were provided by Dimtech and are released publicly with its permission
 (see `data/README.md`).
 
 ## Research question and hypotheses
