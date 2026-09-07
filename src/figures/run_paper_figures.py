@@ -145,8 +145,9 @@ def fig_null_distribution() -> None:
     q = (1.0 + (nulls >= observed).sum()) / (len(nulls) + 1.0)
 
     fig, ax = plt.subplots(figsize=(8.0, 4.4))
+    b_label = f"{len(nulls):,}".replace(",", "{,}")
     ax.hist(nulls, bins=40, color=NULLBAND, alpha=0.55, edgecolor="white", linewidth=0.4,
-            label=r"permutation null of $M^{(b)}$ ($B=1000$)")
+            label=rf"permutation null of $M^{{(b)}}$ ($B={b_label}$)")
     ax.axvline(p95, color=INK, lw=1.3, ls="--", label=r"null 95th percentile")
     ax.axvline(observed, color=FLAG, lw=2.0,
                label=r"observed $M^{(0)}$ ($q=%.3f$)" % q)
