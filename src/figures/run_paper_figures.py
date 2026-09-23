@@ -46,6 +46,22 @@ LEAKED = "#C0392B"       # leaked constructions
 CLEAN = "#2E7D6E"        # leak-free constructions
 TRIAGE = "#9AA0A6"       # diagnostic-only rows
 
+# Language of the in-figure text. "en" (default) reproduces the English figures
+# byte-for-byte; "fr" renders every label, legend, and annotation in French for
+# the manuscript/fr build. Set via the CLI (--lang fr) or by rebinding LANG.
+LANG = "en"
+
+
+def _tr(en: str, fr: str) -> str:
+    """Return the French string when LANG == 'fr', else the English default."""
+    return fr if LANG == "fr" else en
+
+
+def _fnum(value: float, fmt: str = "%.3f") -> str:
+    """Format a number, using the French decimal comma when LANG == 'fr'."""
+    s = fmt % value
+    return s.replace(".", "{,}") if LANG == "fr" else s
+
 
 def _style() -> None:
     plt.rcParams.update(
@@ -62,6 +78,9 @@ def _style() -> None:
             # so every figure matches the manuscript's Computer Modern face.
             "text.usetex": True,
             "font.family": "serif",
+            # T1/inputenc so accented French labels compile under usetex; inert
+            # for the accent-free English labels.
+            "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}",
         }
     )
 
@@ -87,12 +106,13 @@ def fig_information_curve() -> None:
     ax.plot(
         curve["offset_minutes"], visible_stat,
         color=OBSERVED, lw=1.8, marker="o", ms=3.5,
-        label=r"observed $I(t)$",
+        label=_tr(r"observed $I(t)$", r"$I(t)$ observé"),
     )
     if p95 <= y_max:
         ax.axhline(
             p95, color=NULLBAND, lw=1.4, ls="--",
-            label=r"null 95th pct.\ of maxima",
+            label=_tr(r"null 95th pct.\ of maxima",
+                      r"95\textsuperscript{e} centile nul des maxima"),
         )
     else:
         ax.scatter(
@@ -103,14 +123,17 @@ def fig_information_curve() -> None:
             s=65,
             zorder=6,
             clip_on=False,
-            label=rf"null 95th pct. = {p95:.3f} (above axis)",
+            label=(_tr(r"null 95th pct. = %s (above axis)",
+                       r"95\textsuperscript{e} centile nul = %s (hors axe)") % _fnum(p95)),
         )
     sig = curve.loc[curve["is_significant"]]
     if not sig.empty:
         sig_visible = sig["information_stat"].clip(upper=y_max)
         ax.scatter(
             sig["offset_minutes"], sig_visible,
-            color=FLAG, s=55, zorder=5, label=r"isolated crossing ($q<0.05$)",
+            color=FLAG, s=55, zorder=5,
+            label=_tr(r"isolated crossing ($q<0.05$)",
+                      r"franchissement isolé ($q<0{,}05$)"),
         )
     clipped = curve.loc[curve["information_stat"] > y_max]
     if not clipped.empty:
@@ -122,9 +145,10 @@ def fig_information_curve() -> None:
             s=55,
             zorder=6,
             clip_on=False,
-            label=rf"observed $I(t)> {y_max:.2f}$",
+            label=(_tr(r"observed $I(t)> %s$", r"$I(t) > %s$ observé") % _fnum(y_max, "%.2f")),
         )
-    ax.set_xlabel(r"offset $t$ (minutes before release)")
+    ax.set_xlabel(_tr(r"offset $t$ (minutes before release)",
+                      r"décalage $t$ (minutes avant publication)"))
     ax.set_ylabel(r"$I(t)=\left|\,\mathrm{corr}\!\left(S_i(t),\,Y_i\right)\right|$")
     ax.set_ylim(0, y_max)
     ax.legend(
@@ -145,14 +169,19 @@ def fig_null_distribution() -> None:
     q = (1.0 + (nulls >= observed).sum()) / (len(nulls) + 1.0)
 
     fig, ax = plt.subplots(figsize=(8.0, 4.4))
-    b_label = f"{len(nulls):,}".replace(",", "{,}")
+    _sep = "\\," if LANG == "fr" else "{,}"
+    b_label = f"{len(nulls):,}".replace(",", _sep)
+    _null_lab = _tr(r"permutation null of", r"loi nulle de permutation de")
     ax.hist(nulls, bins=40, color=NULLBAND, alpha=0.55, edgecolor="white", linewidth=0.4,
-            label=rf"permutation null of $M^{{(b)}}$ ($B={b_label}$)")
-    ax.axvline(p95, color=INK, lw=1.3, ls="--", label=r"null 95th percentile")
+            label=rf"{_null_lab} $M^{{(b)}}$ ($B={b_label}$)")
+    ax.axvline(p95, color=INK, lw=1.3, ls="--",
+               label=_tr(r"null 95th percentile", r"95\textsuperscript{e} centile nul"))
+    _obs_lab = _tr(r"observed $M^{(0)}$", r"$M^{(0)}$ observé")
     ax.axvline(observed, color=FLAG, lw=2.0,
-               label=r"observed $M^{(0)}$ ($q=%.3f$)" % q)
-    ax.set_xlabel(r"maximum information statistic $\max_{t}\,\hat{I}(t)$")
-    ax.set_ylabel(r"number of permutations")
+               label=rf"{_obs_lab} ($q={_fnum(q)}$)")
+    ax.set_xlabel(_tr(r"maximum information statistic $\max_{t}\,\hat{I}(t)$",
+                      r"statistique d'information maximale $\max_{t}\,\hat{I}(t)$"))
+    ax.set_ylabel(_tr(r"number of permutations", r"nombre de permutations"))
     ax.legend(frameon=False, loc="upper right", fontsize=9)
     _save(fig, "fig_null_distribution.png")
 
@@ -163,14 +192,16 @@ def fig_power_curve() -> None:
     ax.plot(
         grid["beta"], grid["detection_rate"],
         color=OBSERVED, lw=1.8, marker="o", ms=6,
-        label=r"detection rate (100 seeds)",
+        label=_tr(r"detection rate (100 seeds)", r"taux de détection (100 graines)"),
     )
     ax.axvline(
         0.125, color=FLAG, lw=1.3, ls="--",
-        label=r"certified floor $\rho\approx 0.12$",
+        label=_tr(r"certified floor $\rho\approx 0.12$",
+                  r"plancher certifié $\rho\approx 0{,}12$"),
     )
-    ax.set_xlabel(r"injected strength $\beta$ (induced correlation $\rho$)")
-    ax.set_ylabel(r"detection rate")
+    ax.set_xlabel(_tr(r"injected strength $\beta$ (induced correlation $\rho$)",
+                      r"force injectée $\beta$ (corrélation induite $\rho$)"))
+    ax.set_ylabel(_tr(r"detection rate", r"taux de détection"))
     ax.set_ylim(-0.04, 1.04)
     ax.legend(frameon=False, loc="center right", fontsize=9)
     _save(fig, "fig_power_curve.png")
@@ -191,14 +222,16 @@ def fig_plumbing_validation() -> None:
         [0, 1], [planted, shuffled], width=0.55,
         color=[FLAG, NULLBAND],
     )
-    ax.axhline(0.05, color=INK, lw=1.2, ls="--", label=r"$q=0.05$")
+    ax.axhline(0.05, color=INK, lw=1.2, ls="--", label=_tr(r"$q=0.05$", r"$q=0{,}05$"))
     ax.set_yscale("log")
     ax.set_xticks([0, 1])
-    ax.set_xticklabels(["planted leakage", "shuffled labels"])
-    ax.set_ylabel(r"minimum $q$-value (log scale)")
+    ax.set_xticklabels(_tr(["planted leakage", "shuffled labels"],
+                           ["fuite implantée", "étiquettes mélangées"]))
+    ax.set_ylabel(_tr(r"minimum $q$-value (log scale)",
+                      r"$q$-valeur minimale (échelle log)"))
     for rect, value in zip(bars, (planted, shuffled)):
         ax.annotate(
-            f"$q={value:.3f}$",
+            rf"$q={_fnum(value)}$",
             (rect.get_x() + rect.get_width() / 2, value),
             ha="center", va="bottom", fontsize=9,
         )
@@ -227,7 +260,7 @@ def fig_subcategory_counts() -> None:
     ax.set_yticklabels(
         [str(s).replace("_", " ") for s in counts["subcategory"]], fontsize=7.5
     )
-    ax.set_xlabel(r"usable occurrences $n$")
+    ax.set_xlabel(_tr(r"usable occurrences $n$", r"occurrences exploitables $n$"))
     handles = [
         plt.Rectangle((0, 0), 1, 1, color=c)
         for c in (CLEAN, OBSERVED, NULLBAND, TRIAGE)
@@ -235,10 +268,10 @@ def fig_subcategory_counts() -> None:
     ax.legend(
         handles,
         [
-            r"powered ($\rho\approx 0.15$)",
-            r"weak ($\rho\approx 0.30$)",
-            r"marginal ($n\approx 60$)",
-            r"underpowered / no surprise",
+            _tr(r"powered ($\rho\approx 0.15$)", r"puissant ($\rho\approx 0{,}15$)"),
+            _tr(r"weak ($\rho\approx 0.30$)", r"faible ($\rho\approx 0{,}30$)"),
+            _tr(r"marginal ($n\approx 60$)", r"marginal ($n\approx 60$)"),
+            _tr(r"underpowered / no surprise", r"sous-puissant / sans surprise"),
         ],
         frameon=False, loc="lower right", fontsize=8.5,
     )
@@ -269,20 +302,23 @@ def threshold_probe_curves() -> None:
         ax.plot(
             obs["offset_minutes"], obs["information_stat"],
             color=OBSERVED, lw=1.8, marker="o", ms=3.2,
-            label=r"observed $I(t)$",
+            label=_tr(r"observed $I(t)$", r"$I(t)$ observé"),
         )
         ax.plot(
             b["offset_minutes"], b["p95"],
             color=NULLBAND, lw=1.4, ls="--",
-            label=r"null 95th pct.\ (per offset)",
+            label=_tr(r"null 95th pct.\ (per offset)",
+                      r"95\textsuperscript{e} centile nul (par décalage)"),
         )
         sig = obs.loc[obs["is_significant"]]
         if not sig.empty:
             ax.scatter(
                 sig["offset_minutes"], sig["information_stat"],
-                color=FLAG, s=55, zorder=5, label=r"flagged ($q<0.05$)",
+                color=FLAG, s=55, zorder=5,
+                label=_tr(r"flagged ($q<0.05$)", r"signalé ($q<0{,}05$)"),
             )
-        ax.set_xlabel(r"offset $t$ (minutes before release)")
+        ax.set_xlabel(_tr(r"offset $t$ (minutes before release)",
+                      r"décalage $t$ (minutes avant publication)"))
         ax.set_ylabel(rf"$I(t)=\left|\,\mathrm{{corr}}\!\left(S_i(t),\,{ymath}_i\right)\right|$")
         ax.set_ylim(bottom=0)
         ax.legend(frameon=False, loc="upper right", fontsize=9)
@@ -300,16 +336,18 @@ def p1_volatility_cluster() -> None:
     fig, ax = plt.subplots(figsize=(8.4, 4.2))
     ax.plot(
         event["time_to_event"], event["rel_volatility"],
-        color=OBSERVED, lw=1.5, label=r"event days",
+        color=OBSERVED, lw=1.5, label=_tr(r"event days", r"jours d'événement"),
     )
     ax.plot(
         plac["time_to_event"], plac["rel_volatility"],
         color=NULLBAND, lw=1.4, ls="--",
-        label=r"weekday/time-of-day matched placebo",
+        label=_tr(r"weekday/time-of-day matched placebo",
+                  r"placebo apparié (jour/heure)"),
     )
     ax.axvline(0, color=INK, lw=1.0, ls=":")
-    ax.set_xlabel(r"event time $t$ (15-minute steps)")
-    ax.set_ylabel(r"relative volatility")
+    ax.set_xlabel(_tr(r"event time $t$ (15-minute steps)",
+                      r"temps d'événement $t$ (pas de 15 min)"))
+    ax.set_ylabel(_tr(r"relative volatility", r"volatilité relative"))
     ax.legend(frameon=False, loc="upper right", fontsize=9)
     _save(fig, "p1_volatility_cluster.png")
 
@@ -320,25 +358,27 @@ def p1_volatility_bootstrap() -> None:
     ax.fill_between(
         boot["time_to_event"], boot["placebo_p2_5"], boot["placebo_p97_5"],
         color=NULLBAND, alpha=0.35, lw=0,
-        label=r"placebo 95\% band ($K=2000$)",
+        label=_tr(r"placebo 95\% band ($K=2000$)", r"bande placebo à 95\% ($K=2\,000$)"),
     )
     ax.plot(
         boot["time_to_event"], boot["placebo_mean"],
-        color=NULLBAND, lw=1.2, ls="--", label=r"placebo mean",
+        color=NULLBAND, lw=1.2, ls="--", label=_tr(r"placebo mean", r"moyenne placebo"),
     )
     ax.plot(
         boot["time_to_event"], boot["event_rel_vol"],
-        color=OBSERVED, lw=1.5, label=r"event days",
+        color=OBSERVED, lw=1.5, label=_tr(r"event days", r"jours d'événement"),
     )
     sig = boot.loc[boot["fdr_sig"]]
     if not sig.empty:
         ax.scatter(
             sig["time_to_event"], sig["event_rel_vol"],
-            color=FLAG, s=42, zorder=5, label=r"FDR-significant ($q<0.05$)",
+            color=FLAG, s=42, zorder=5,
+            label=_tr(r"FDR-significant ($q<0.05$)", r"significatif FDR ($q<0{,}05$)"),
         )
     ax.axvline(0, color=INK, lw=1.0, ls=":")
-    ax.set_xlabel(r"event time $t$ (15-minute steps)")
-    ax.set_ylabel(r"relative volatility")
+    ax.set_xlabel(_tr(r"event time $t$ (15-minute steps)",
+                      r"temps d'événement $t$ (pas de 15 min)"))
+    ax.set_ylabel(_tr(r"relative volatility", r"volatilité relative"))
     ax.legend(frameon=False, loc="upper right", fontsize=9)
     _save(fig, "p1_volatility_bootstrap.png")
 
@@ -377,11 +417,14 @@ def p1_leakage_performance() -> None:
     ax[0].set_yticklabels(
         [str(n).replace("_", " ") for n in edge["name"]], fontsize=8.5
     )
-    ax[0].set_xlabel(r"walk-forward accuracy $-$ baseline")
+    ax[0].set_xlabel(_tr(r"walk-forward accuracy $-$ baseline",
+                         r"précision walk-forward $-$ référence"))
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (LEAKED, CLEAN, TRIAGE)]
     ax[0].legend(
         handles,
-        [r"leaked construction", r"leak-free construction", r"de-mean diagnostic"],
+        [_tr(r"leaked construction", r"construction avec fuite"),
+         _tr(r"leak-free construction", r"construction sans fuite"),
+         _tr(r"de-mean diagnostic", r"diagnostic de centrage")],
         fontsize=8.5, loc="lower right", frameon=False,
     )
 
@@ -393,7 +436,8 @@ def p1_leakage_performance() -> None:
     ax[1].set_yticklabels(
         [str(f).replace("_", " ") for f in t["feature"]], fontsize=8.5
     )
-    ax[1].set_xlabel(r"mark-to-market Sharpe ratio")
+    ax[1].set_xlabel(_tr(r"mark-to-market Sharpe ratio",
+                         r"ratio de Sharpe (valeur de marché)"))
     fig.tight_layout()
     _save(fig, "p1_leakage_performance.png")
 
@@ -407,14 +451,16 @@ def p1_synthetic_leakage() -> None:
 
     fig, ax = plt.subplots(1, 2, figsize=(10.6, 4.0), sharey=True)
     panels = [
-        ("oos_accuracy", "majority_baseline", r"single-split accuracy (pure noise)"),
-        ("wf_pooled_accuracy", "wf_mean_baseline", r"walk-forward accuracy (pure noise)"),
+        ("oos_accuracy", "majority_baseline",
+         _tr(r"single-split accuracy (pure noise)", r"précision découpage unique (bruit pur)")),
+        ("wf_pooled_accuracy", "wf_mean_baseline",
+         _tr(r"walk-forward accuracy (pure noise)", r"précision walk-forward (bruit pur)")),
     ]
     for k, (col, basecol, ylab) in enumerate(panels):
         ax[k].bar(range(len(demo)), demo[col], color=colors, alpha=0.92)
         ax[k].axhline(
             float(demo[basecol].iloc[0]), color=INK, lw=1.3, ls="--",
-            label=r"majority baseline",
+            label=_tr(r"majority baseline", r"référence majoritaire"),
         )
         ax[k].set_xticks(range(len(demo)))
         ax[k].set_xticklabels(labels, fontsize=9)
@@ -423,7 +469,8 @@ def p1_synthetic_leakage() -> None:
     hl, ll = ax[0].get_legend_handles_labels()
     ax[0].legend(
         handles + hl,
-        [r"leaked construction", r"leak-free construction"] + ll,
+        [_tr(r"leaked construction", r"construction avec fuite"),
+         _tr(r"leak-free construction", r"construction sans fuite")] + ll,
         frameon=False, fontsize=9, loc="upper right",
     )
     fig.tight_layout()
@@ -446,12 +493,15 @@ _ZPANEL_STEMS = {
 def p1_zscore_panels() -> None:
     from src.common.helpers import resolve_optional_path
     from src.common.shared_base_settings import get_base_settings
+    import src.figures.plot_trend_zscore_scatter as _zscatter
     from src.figures.plot_trend_zscore_scatter import (
         classify_occurrences,
         label_panel,
         plot_subcategory as plot_zscore_subcategory,
         validate_panel,
     )
+
+    _zscatter.LANG = LANG  # propagate the figure language to the scatter module
 
     settings = get_base_settings()
     processed = resolve_optional_path(settings.processed_data_output_dir, PROJECT_ROOT)
@@ -500,5 +550,21 @@ def main() -> None:
     print("done")
 
 
-if __name__ == "__main__":
+def _run(lang: str = "en", out: str | None = None) -> None:
+    global LANG, FIGS
+    LANG = lang
+    if out is not None:
+        FIGS = Path(out)
     main()
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Regenerate the paper figures.")
+    parser.add_argument("--lang", choices=["en", "fr"], default="en",
+                        help="language of the in-figure text (default: en)")
+    parser.add_argument("--out", default=None,
+                        help="output directory (default: the paper's figures/)")
+    args = parser.parse_args()
+    _run(args.lang, args.out)

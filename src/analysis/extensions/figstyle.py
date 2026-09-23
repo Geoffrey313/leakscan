@@ -44,6 +44,10 @@ def apply() -> None:
         "grid.alpha": 0.25,
         "axes.spines.top": False,
         "axes.spines.right": False,
+        # T1/inputenc so accented French labels compile if usetex is enabled;
+        # inert while text.usetex is off (this module renders via mathtext, so
+        # accented French already renders through the serif font engine).
+        "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}",
     })
 
 

@@ -35,6 +35,22 @@ CHAN = ROOT / "artifacts" / "channels"
 FIGDIR = ROOT / "output" / "figures"
 OFFSETS = list(range(-175, 0, 5))
 
+# Language of the in-figure text. "en" (default) reproduces the English figures
+# byte-for-byte; "fr" renders every label, legend, and annotation in French for
+# the manuscript/fr build. Rebind LANG (and FIGDIR) before calling main().
+LANG = "en"
+
+
+def _tr(en: str, fr: str) -> str:
+    """Return the French string when LANG == 'fr', else the English default."""
+    return fr if LANG == "fr" else en
+
+
+def _fnum(value: float, fmt: str = "%.3f") -> str:
+    """Format a number, using the French decimal comma when LANG == 'fr'."""
+    s = fmt % value
+    return s.replace(".", "{,}") if LANG == "fr" else s
+
 
 def fig_michigan_2013() -> None:
     s = json.load(open(BENCH / "michigan_2013_summary.json"))
@@ -46,13 +62,16 @@ def fig_michigan_2013() -> None:
                                    gridspec_kw={"width_ratios": [1.7, 1]})
     x = cur["offset"]
     ax1.plot(x, cur["I_before"], marker="o", ms=3, color=C["leak"], lw=1.8,
-             label=f"before shutdown ($n={det['before']['n']}$)")
+             label=_tr(f"before shutdown ($n={det['before']['n']}$)",
+                       f"avant discontinuation ($n={det['before']['n']}$)"))
     ax1.plot(x, cur["I_after"], marker="o", ms=3, color=C["primary"], lw=1.4,
-             ls="--", label=f"after shutdown ($n={det['after']['n']}$)")
+             ls="--", label=_tr(f"after shutdown ($n={det['after']['n']}$)",
+                                f"après discontinuation ($n={det['after']['n']}$)"))
     ax1.axvline(-5, color=C["ref"], lw=1.0)
     ax1.set_xticks(x[::2])
     ax1.set_xticklabels(cur["clock"][::2], rotation=45)
-    ax1.set_xlabel("clock minute (public release at 10:00)")
+    ax1.set_xlabel(_tr("clock minute (public release at 10:00)",
+                       "minute d'horloge (publication publique à 10:00)"))
     ax1.set_ylabel(r"$\hat{I}(t)=|\widehat{\mathrm{corr}}(S_i(t),\,Y_i)|$")
     ax1.legend(loc="upper left")
 
@@ -60,13 +79,15 @@ def fig_michigan_2013() -> None:
     xx = [0, 1]
     w = 0.36
     ax2.bar([i - w / 2 for i in xx], [b["release"], a["release"]], w,
-            color=C["leak"], label="release days")
+            color=C["leak"], label=_tr("release days", "jours de publication"))
     ax2.bar([i + w / 2 for i in xx], [b["placebo"], a["placebo"]], w,
-            color=C["placebo_red"], label="matched placebo")
+            color=C["placebo_red"], label=_tr("matched placebo", "placebo apparié"))
     ax2.set_xticks(xx)
-    ax2.set_xticklabels(["before\nshutdown", "after\nshutdown"])
+    ax2.set_xticklabels(_tr(["before\nshutdown", "after\nshutdown"],
+                            ["avant\ndiscontinuation", "après\ndiscontinuation"]))
     ax2.set_ylim(0.30, 0.57)
-    ax2.set_ylabel("pre-public discovery share")
+    ax2.set_ylabel(_tr("pre-public discovery share",
+                       "part de découverte pré-publique"))
     ax2.legend(loc="upper right")
 
     fig.tight_layout()
@@ -85,20 +106,22 @@ def fig_channels() -> None:
     # When the shipped calendar stops earlier, that key is absent and only the
     # full-sample panel is drawn; the reference figures/fig_channels.png keeps
     # both panels from the extended-calendar run.
-    panels = [("full_2020_2026", "full sample")]
+    panels = [("full_2020_2026", _tr("full sample", "échantillon complet"))]
     if "oos_2025_06_plus" in price and "oos_2025_06_plus" in ofi:
-        panels.append(("oos_2025_06_plus", "out-of-sample"))
+        panels.append(("oos_2025_06_plus", _tr("out-of-sample", "hors échantillon")))
     fig, axes = plt.subplots(1, len(panels), figsize=(4.8 * len(panels), 3.5),
                              sharey=True, squeeze=False)
     for ax, (key, nlab) in zip(axes[0], panels):
         p, o = price[key], ofi[key]
         ax.plot(OFFSETS, p["curve"], color=C["primary"], lw=1.6,
-                label=f"price ($n={p['n']:,}$)")
+                label=_tr(f"price ($n={p['n']:,}$)",
+                          f"prix ($n={p['n']:,}$)".replace(",", "\\,")))
         ax.plot(OFFSETS, o["curve"], color=C["leak"], lw=1.6, ls="--",
-                label=f"order flow ($n={o['n']:,}$)")
+                label=_tr(f"order flow ($n={o['n']:,}$)",
+                          f"flux d'ordres ($n={o['n']:,}$)".replace(",", "\\,")))
         ax.axhline(p["null_p95"], color=C["primary"], lw=1.0, ls=":")
         ax.axhline(o["null_p95"], color=C["leak"], lw=1.0, ls=":")
-        ax.set_xlabel("minutes before release")
+        ax.set_xlabel(_tr("minutes before release", "minutes avant publication"))
         ax.legend(loc="upper left", title=nlab, title_fontsize=8.5)
     axes[0][0].set_ylabel(r"$\hat{I}(t)$")
     fig.tight_layout()

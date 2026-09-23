@@ -42,6 +42,16 @@ TREND_COLORS = {
 }
 TREND_ORDER = ("uptrend", "notrend", "downtrend")
 
+# Language of the in-figure text. "en" (default) is unchanged; "fr" renders the
+# legend and axis labels in French for the manuscript/fr build. The data-side
+# trend keys above are never translated (they index colours and grouping).
+LANG = "en"
+_TREND_FR = {"uptrend": "hausse", "notrend": "sans tendance", "downtrend": "baisse"}
+
+
+def _tr(en: str, fr: str) -> str:
+    return fr if LANG == "fr" else en
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -244,7 +254,7 @@ def plot_subcategory(
             color=TREND_COLORS[trend],
             edgecolors="none",
             rasterized=True,
-            label=f"{trend} ({occurrences} occurrences)",
+            label=f"{_TREND_FR[trend] if LANG == 'fr' else trend} ({occurrences} occurrences)",
         )
 
     window_start = int(frame["window_start"].iloc[0])
@@ -254,7 +264,8 @@ def plot_subcategory(
     ax.axhline(0.0, color="#444444", linewidth=0.8, alpha=0.6)
     # Bare figure (paper requirement): axes + legend only; no in-image title.
     # Full description belongs in the LaTeX caption. Labels use mathtext.
-    ax.set_xlabel(r"event time $t$ (15-minute steps)")
+    ax.set_xlabel(_tr(r"event time $t$ (15-minute steps)",
+                      r"temps d'événement $t$ (pas de 15 min)"))
     ax.set_ylabel(r"$Z$-score")
     ax.grid(True, linewidth=0.5, alpha=0.25)
     ax.legend(loc="best", frameon=False)
